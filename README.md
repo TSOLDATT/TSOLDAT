@@ -1,84 +1,51 @@
-  _____ _    _ _______ _______ _______ _______ _______ _______ _______ _______ 
-  / ____| |  | |__   __|__   __|__   __|__   __|__   __|__   __|__   __|__   __|
- | (___ | |  | |  | |     | |     | |     | |     | |     | |     | |     | |   
-  \___ \| |  | |  | |     | |     | |     | |     | |     | |     | |     | |   
-  ____) | |__| |  | |     | |     | |     | |     | |     | |     | |     | |   
- |_____/ \____/   |_|     |_|     |_|     |_|     |_|     |_|     |_|     |_|   
-
-# LAMOLY
-*Artiste, Étudiant, Développeur*
-
-`[ violet #241d35 ]` · `[ cyan #5ce1e6 ]` · `[ rose #f497c6 ]` · `[ crimson #d64550 ]`
-
-<br>
-
-> *"I don't seek the loudest profile, just a clean backup before the next ascent."*
-
-<br>
-
-| SLOT 01 | ABOUT ME |
-| :--- | :--- |
-| **Name** | LAMOLY |
-| **Status** | Student at [laisse vierge] |
-| **Languages** | Want to learn or learning: Python, JavaScript, TypeScript |
-
-<br>
-
-| CONNECT WITH ME |
-| :--- |
-| [Website](#) · [LinkedIn](#) · [Discord](#) |
-
-<br>
-
-| TOOLS IN USE |
-| :--- |
-| [Git](#) · [GitHub](#) · [Python](#) · [JavaScript](#) · [TypeScript](#) |
-
-<br>
-
-| GITHUB STATS |
-| :--- | :--- |
-| **Stars** | [Nombre d'étoiles] |
-| **Contributions** | [Nombre de contributions] |
-| **Public Commits** | [Nombre de commits publics] |
-| **Pull Requests** | [Nombre de requêtes de pull] |
-| **Followers** | [Nombre de followers] |
-
-<br>
-
-# MY COMMITS, SERPENT EATS
-
-        ____
-      ,'    `.
-     /        \
-    ;          ;
-    ;  _____  ;
-    ; |    | ;
-    ; |____| ;
-     \        /
-      `.    ,'
-        `--'
-        ____
-      ,'    `.
-     /        \
-    ;          ;
-    ;  _____  ;
-    ; |    | ;
-    ; |____| ;
-     \        /
-      `.    ,'
-        `--'
-
-PLANTED BADGES
-PROJECT	DESCRIPTION
-[Projet 1]	[Description courte]
-[Projet 2]	[Description courte]
-
-"With a dash of Neverway, here's to the adventures of learning and creating."
-
-
-<div align="center">
-<sub>END OF FILE · LAMOLY</sub>
-
-</div>
-Note : Vous devrez remplacer [Nombre d'étoiles], [Nombre de contributions], [Nombre de commits publics], [Nombre de requêtes de pull], [Nombre de followers], [laisse vierge], [Projet 1], et [Description courte] par les informations appropriées.
+<!--
+  Palette stricte appliquée via CSS inline (pour GitHub Dark/Light)
+  Fond sombre : #140d10, Rouge sang : #8b1e24, Cramoisi : #d64550, Blanc neige : #f5f2f0
+-->
+<!DOCTYPE html>
+<html>
+<body style="background-color:#140d10; color:#f5f2f0; font-family:monospace;">
+  <h1 style="color:#8b1e24; text-align:center;">TSOLDAT</h1>
+  <p style="color:#d64550; text-align:center;">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=F5F2F0&center=true&vCenter=true&width=435&lines=DAY+00%2F%2F+Checkpoint+00;CLOUD+%26+DEVOPS" alt="Typing SVG" />
+  </p>
+  <hr style="border-color:#d64550;">
+  <details open>
+    <summary><strong>Journal de bord</strong></summary>
+    <ul>
+      <li><strong>Checkpoint 01</strong> : Configuration basique Linux (Ubuntu 22.04 LTS) + réseau (iptables/nftables). <a href="https://github.com/TSOLDATT/linux-setup">Dépôt</a>.</li>
+      <li><strong>Checkpoint 02</strong> : Docker + CI/CD (GitHub Actions) pour un service Nginx. <a href="https://github.com/TSOLDATT/docker-nginx-ci">Dépôt</a>.</li>
+      <li><strong>Checkpoint 03</strong> : Terraform AWS (EC2 + VPC). <a href="https://github.com/TSOLDATT/terraform-aws-basic">Dépôt</a>.</li>
+      <li><strong>Checkpoint 04</strong> : Observabilité (Prometheus + Grafana Docker). <a href="https://github.com/TSOLDATT/observability-stack">Dépôt</a>.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><strong>Arsenal en cours</strong></summary>
+    <div style="display:flex; gap:10px;">
+      <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black">
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+      <img src="https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white">
+      <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white">
+      <img src="https://img.shields.io/badge/Prometheus-1A2B6E?style=for-the-badge&logo=prometheus&logoColor=white">
+    </div>
+  </details>
+  <details>
+    <summary><strong>Plugins & animations à débloquer</strong></summary>
+    <ul>
+      <li>Snake GitHub Actions (quand l'historique contrib existera)</li>
+      <li>SVG maison "ascension" pour les checkpoints validés</li>
+      <li>Mini-labs épinglés (ex: Terraform AWS + modules)</li>
+    </ul>
+  </details>
+</body>
+</html>
+<!--
+  Remplacer l'ASCII art si besoin :
+  <!-- REPLACE_WITH_TAAG_TSOLDAT -->
+  T S O L D A T
+  T S O L D A T
+  T S O L D A T
+  T S O L D A T
+  T S O L D A T
+  T S O L D A T
+-->
