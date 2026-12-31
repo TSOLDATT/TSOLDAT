@@ -43,9 +43,4 @@
   Remplacer l'ASCII art si besoin :
   <!-- REPLACE_WITH_TAAG_TSOLDAT -->
   T S O L D A T
-  T S O L D A T
-  T S O L D A T
-  T S O L D A T
-  T S O L D A T
-  T S O L D A T
 -->
