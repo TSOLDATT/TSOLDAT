@@ -1,3 +1,8 @@
+<div align="center">
+
+![TSOLDAT Banner](./assets/banner.svg)
+
+</div>
 <!--
   Palette stricte appliquée via CSS inline (pour GitHub Dark/Light)
   Fond sombre : #140d10, Rouge sang : #8b1e24, Cramoisi : #d64550, Blanc neige : #f5f2f0
