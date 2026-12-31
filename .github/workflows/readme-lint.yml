@@ -1,0 +1,24 @@
+name: Lint README.md
+
+on:
+  push:
+    paths:
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'README.md'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint Markdown
+        run: |
+          npx markdownlint-cli2 --config .markdownlint.yml README.md
+      - name: Lint YAML
+        run: |
+          npx yaml-lint .github/workflows/*.yml
+      - name: Check Links
+        run: |
+          npx markdown-link-check README.md
