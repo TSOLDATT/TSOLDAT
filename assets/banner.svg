@@ -1,28 +1,176 @@
 <svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
-  <!-- Fond sombre -->
-  <rect width="1400" height="440" fill="#140d10"/>
-  <!-- Montagne en gravure (hachures) -->
-  <g fill="#8b1e24">
-    <path d="M0,300 C300,150 600,250 1400,200 L1400,440 L0,440 Z"/>
-    <!-- Hachures -->
-    <path d="M200,200 L250,200 M250,210 L300,210 M350,220 L400,220" stroke="#d64550" stroke-width="1" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140d10" />
+      <stop offset="60%" stop-color="#1d1015" />
+      <stop offset="100%" stop-color="#2c141c" />
+    </linearGradient>
+    <linearGradient id="peakLeftGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="peakMainGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d64550" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#8b1e24" stop-opacity="0.97" />
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.99" />
+    </linearGradient>
+    <linearGradient id="peakRightGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.99" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .blizzard-fast {
+      stroke-dasharray: 60 120;
+      animation: blizzardDrift 1.8s linear infinite;
+    }
+    .blizzard-med {
+      stroke-dasharray: 40 160;
+      animation: blizzardDrift 2.8s linear infinite;
+    }
+    .blizzard-slow {
+      stroke-dasharray: 30 180;
+      animation: blizzardDrift 4.2s linear infinite;
+    }
+    .snow-flake {
+      animation: snowFall 2.2s linear infinite;
+    }
+    .snow-flake-fast {
+      animation: snowFall 1.4s linear infinite;
+    }
+    .flag-flutter {
+      transform-origin: left center;
+      animation: flagFlap 1.6s ease-in-out infinite;
+    }
+    .beacon-pulse {
+      animation: glowPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blizzardDrift {
+      0% { stroke-dashoffset: 0; opacity: 0.15; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.65; }
+      100% { stroke-dashoffset: -700; opacity: 0.15; }
+    }
+    @keyframes snowFall {
+      0% { transform: translate(0, 0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(450px, 140px); opacity: 0; }
+    }
+    @keyframes flagFlap {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      50% { transform: skewY(-14deg) scaleX(0.88); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  
+  <rect width="1400" height="440" fill="url(#skyGrad)" />
+
+  
+  <g stroke="#f5f2f0" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="100" x2="1400" y2="100" />
+    <line x1="0" y1="190" x2="1400" y2="190" />
+    <line x1="0" y1="280" x2="1400" y2="280" />
   </g>
-  <!-- Drapeau checkpoint (animé) -->
-  <g>
-    <rect x="600" y="120" width="80" height="100" fill="#f5f2f0" rx="5"/>
-    <text x="640" y="150" font-family="Arial" font-size="12" fill="#140d10">CHK-00</text>
-    <text x="640" y="165" font-family="Arial" font-size="10" fill="#140d10">CLOUD</text>
-    <text x="640" y="175" font-family="Arial" font-size="10" fill="#140d10">ASCENSION</text>
-    <!-- Animation légère -->
-    <animateTransform attributeName="transform" type="rotate" values="0;5;0" dur="3s" repeatCount="indefinite"/>
+
+  
+  <polygon points="0,410 155,215 265,280 390,192 525,315 620,410" fill="url(#peakLeftGrad)" />
+  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
+    <polyline points="0,410 155,215 265,280 390,192 525,315" stroke-width="1.8" stroke-opacity="0.55" />
+    <path d="M95,335 L155,215 M155,215 L195,330 M390,192 L355,320 M390,192 L435,335" stroke-width="1" stroke-opacity="0.28" />
   </g>
-  <!-- Ligne de télémétrie pulsée -->
-  <path d="M0,350 L1400,350" stroke="#d64550" stroke-width="1">
-    <animate attributeName="stroke-width" values="1;2;1" dur="2s" repeatCount="indefinite"/>
-  </path>
-  <!-- Typographie principale -->
-  <text x="50" y="60" font-family="Arial, sans-serif" font-size="48" fill="#f5f2f0" font-weight="bold">TSOLDAT</text>
-  <text x="50" y="90" font-family="Arial, sans-serif" font-size="16" fill="#f5f2f0">CHK-00 // CLOUD & DEVOPS ASCENSION</text>
-  <!-- Barre de statut basse -->
-  <text x="50" y="420" font-family="Arial, sans-serif" font-size="14" fill="#f5f2f0">SAVE FILE // DAY 00</text>
+
+  
+  <polygon points="790,410 950,248 1065,295 1235,152 1400,285 1400,410" fill="url(#peakRightGrad)" />
+  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
+    <polyline points="790,410 950,248 1065,295 1235,152 1400,285" stroke-width="2" stroke-opacity="0.65" />
+    <path d="M1235,152 L1170,335 M1235,152 L1295,345 M950,248 L915,355" stroke-width="1.1" stroke-opacity="0.3" />
+  </g>
+
+  
+  <polygon points="335,410 665,86 995,410" fill="url(#peakMainGrad)" />
+  <polygon points="665,86 765,215 710,265 865,335 995,410 665,410" fill="#140d10" fill-opacity="0.65" />
+  <polyline points="335,410 665,86 995,410" fill="none" stroke="#f5f2f0" stroke-width="3" stroke-linejoin="round" stroke-opacity="0.92" />
+  <polyline points="665,86 765,215 710,265 865,335 995,410" fill="none" stroke="#d64550" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.8" />
+
+  
+  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
+    <g stroke-width="1.35" stroke-opacity="0.45">
+      <line x1="440" y1="355" x2="555" y2="305" />
+      <line x1="475" y1="322" x2="585" y2="274" />
+      <line x1="510" y1="288" x2="612" y2="244" />
+      <line x1="545" y1="254" x2="635" y2="214" />
+      <line x1="580" y1="219" x2="652" y2="184" />
+      <line x1="612" y1="184" x2="660" y2="156" />
+      <line x1="402" y1="384" x2="525" y2="338" />
+    </g>
+    <g stroke-width="1.2" stroke-opacity="0.35">
+      <line x1="1125" y1="285" x2="1225" y2="245" />
+      <line x1="1165" y1="245" x2="1255" y2="210" />
+      <line x1="1205" y1="205" x2="1285" y2="178" />
+    </g>
+    <g stroke="#d64550" stroke-width="1.2" stroke-opacity="0.45">
+      <line x1="40" y1="378" x2="290" y2="378" />
+      <line x1="80" y1="392" x2="355" y2="392" />
+      <line x1="1010" y1="378" x2="1350" y2="378" />
+    </g>
+  </g>
+
+  
+  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
+    <path class="blizzard-fast" d="M -100,60 Q 200,90 600,120 T 1300,140" stroke-width="2.5" stroke-opacity="0.4" />
+    <path class="blizzard-med" d="M -50,130 Q 350,170 800,190 T 1500,200" stroke-width="1.8" stroke-opacity="0.35" />
+    <path class="blizzard-slow" d="M -120,220 Q 280,240 700,270 T 1450,290" stroke-width="1.5" stroke-opacity="0.25" />
+    <path class="blizzard-fast" d="M 150,40 Q 500,70 950,90 T 1480,105" stroke-width="1.8" stroke-opacity="0.3" />
+    <path class="blizzard-med" d="M -20,290 Q 300,315 750,335 T 1420,350" stroke-width="2" stroke-opacity="0.22" />
+  </g>
+
+  
+  <g fill="#f5f2f0">
+    <circle cx="50" cy="80" r="1.5" class="snow-flake-fast" />
+    <circle cx="180" cy="140" r="2" class="snow-flake" />
+    <circle cx="320" cy="95" r="1.2" class="snow-flake-fast" />
+    <circle cx="480" cy="190" r="2.2" class="snow-flake" />
+    <circle cx="640" cy="110" r="1.5" class="snow-flake-fast" />
+    <circle cx="780" cy="170" r="2" class="snow-flake" />
+    <circle cx="950" cy="120" r="1.4" class="snow-flake-fast" />
+    <circle cx="1100" cy="210" r="2.5" class="snow-flake" />
+    <circle cx="1250" cy="150" r="1.5" class="snow-flake-fast" />
+  </g>
+
+  
+  <g transform="translate(665, 86)">
+    <line x1="0" y1="0" x2="0" y2="-52" stroke="#f5f2f0" stroke-width="2.6" />
+    <circle cx="0" cy="-52" r="4.5" fill="#d64550" class="beacon-pulse" />
+    <g transform="translate(0, -50)">
+      <polygon class="flag-flutter" points="0,0 58,15 0,28" fill="#d64550" />
+    </g>
+    
+    <g transform="translate(74, -44)">
+      <rect x="0" y="0" width="128" height="58" rx="4" fill="#140d10" stroke="#d64550" stroke-width="1.6" />
+      <text x="64" y="21" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#d64550">CHK-00 // 0M</text>
+      <text x="64" y="38" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#f5f2f0">BASE CAMP</text>
+      <text x="64" y="51" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#f5f2f0" fill-opacity="0.72">CELESTE · DEVOPS</text>
+    </g>
+  </g>
+
+  
+  <line x1="0" y1="360" x2="1400" y2="360" stroke="#d64550" stroke-width="1.6" />
+
+  
+  <text x="52" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="52" font-weight="800" letter-spacing="6" fill="#f5f2f0">TSOLDAT</text>
+  <text x="54" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="2.5" fill="#d64550">0M // CLOUD &amp; DEVOPS ASCENSION</text>
+
+  
+  <text x="52" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.6" fill="#f5f2f0">SAVE FILE // 0M · BREATHE, THEN PUSH</text>
+  <text x="1348" y="420" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#d64550">ALT 0000M · COMMITS 0</text>
+
+  
+  <rect x="10" y="10" width="1380" height="420" fill="none" stroke="#8b1e24" stroke-width="2" />
 </svg>
