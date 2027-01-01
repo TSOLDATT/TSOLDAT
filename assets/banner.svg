@@ -1,53 +1,87 @@
-<!--
-  Palette : Fond : #140d10, Rouge sang : #8b1e24, Cramoisi : #d64550, Blanc neige : #f5f2f0
--->
+<svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140d10"/>
+      <stop offset="100%" stop-color="#140d10"/>
+    </linearGradient>
+    <linearGradient id="peakLeftGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="peakMainGrad" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#d64550" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#8b1e24" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="peakRightGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="veilGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#140d10" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f5f2f0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .blizzard-fast { stroke-dasharray: 80 140; animation: driftFast 3s linear infinite; }
+      .blizzard-med  { stroke-dasharray: 50 180; animation: driftMed 4.5s linear infinite; }
+      .blizzard-slow { stroke-dasharray: 30 220; animation: driftSlow 6s linear infinite; }
+      .streak { stroke: #f5f2f0; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 4 8; opacity: 0.6; }
+      .streak-fast { animation: streakDrift 2.5s linear infinite; }
+      .streak-med  { animation: streakDrift 3.8s linear infinite; }
+      .veil { fill: url(#veilGrad); animation: veilSweep 12s ease-in-out infinite alternate; }
+      .flag { transform-origin: 0px 0px; animation: flagFlap 1.8s ease-in-out infinite; }
+      .beacon { animation: beaconPulse 1.4s ease-in-out infinite; }
+      .engrave { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .engrave-light { stroke: #f5f2f0; stroke-width: 0.8; stroke-opacity: 0.25; }
+      .engrave-mid { stroke: #d64550; stroke-width: 1; stroke-opacity: 0.35; stroke-dasharray: 2 4; }
+      .engrave-dark { stroke: #8b1e24; stroke-width: 1.2; stroke-opacity: 0.45; stroke-dasharray: 4 6; }
 
-<div align="center">
-  <img src="assets/banner.svg" alt="TSOLDAT Banner" width="1400" height="440" />
-  
-  <p>
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=F5F2F0&center=true&vCenter=true&width=435&lines=CHK-00%2F%2F+SAVE+FILE;CLOUD+%26+DEVOPS" alt="Typing SVG" />
-  </p>
-</div>
+      @keyframes driftFast { 0% { transform: translateX(-150px); } 100% { transform: translateX(1500px); } }
+      @keyframes driftMed  { 0% { transform: translateX(-100px); } 100% { transform: translateX(1500px); } }
+      @keyframes driftSlow { 0% { transform: translateX(-200px); } 100% { transform: translateX(1500px); } }
+      @keyframes streakDrift { 0% { transform: translate(-20px, 10px); } 100% { transform: translate(1400px, -40px); } }
+      @keyframes veilSweep  { 0% { transform: translateX(-300px); } 100% { transform: translateX(300px); } }
+      @keyframes flagFlap   { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-12deg) scaleX(0.9); } }
+      @keyframes beaconPulse{ 0%, 100% { opacity: 0.4; r: 3.5; } 50% { opacity: 1; r: 5; } }
+    </style>
+  </defs>
 
-<hr style="border-color:#d64550;">
+  <rect width="1400" height="440" fill="#140d10"/>
 
-<div style="display: flex; gap: 20px; flex-wrap: wrap;">
-  <!-- Colonne gauche : Journal de bord -->
-  <div style="flex: 1; min-width: 300px;">
-    <h2 style="color:#8b1e24;">SAVE FILE // JOURNAL DE BORD</h2>
-    <ul style="list-style: none; padding: 0;">
-      <li><strong>Checkpoint 01</strong> : Linux (Ubuntu 22.04) + réseau (iptables/nftables). <a href="https://github.com/TSOLDATT/linux-setup">Dépôt</a>.</li>
-      <li><strong>Checkpoint 02</strong> : Docker + GitHub Actions pour Nginx. <a href="https://github.com/TSOLDATT/docker-nginx-ci">Dépôt</a>.</li>
-      <li><strong>Checkpoint 03</strong> : Terraform AWS (EC2 + VPC). <a href="https://github.com/TSOLDATT/terraform-aws-basic">Dépôt</a>.</li>
-      <li><strong>Checkpoint 04</strong> : Observabilité (Prometheus + Grafana). <a href="https://github.com/TSOLDATT/observability-stack">Dépôt</a>.</li>
-    </ul>
-  </div>
+  <!-- Mountains -->
+  <g class="engrave">
+    <polygon points="0,410 155,215 265,280 390,192 525,315 620,410" fill="url(#peakLeftGrad)"/>
+    <polygon points="335,410 665,86 995,410" fill="url(#peakMainGrad)"/>
+    <polygon points="790,410 950,248 1065,295 1235,152 1400,285 1400,410" fill="url(#peakRightGrad)"/>
+  </g>
 
-  <!-- Colonne droite : Summit Log -->
-  <div style="flex: 1; min-width: 300px;">
-    <h2 style="color:#8b1e24;">SUMMIT LOG</h2>
-    <ul style="list-style: none; padding: 0;">
-      <li><strong>Télémétrie</strong> : 0/4 checkpoints validés.</li>
-      <li><strong>Prochaine étape</strong> : Checkpoint 01 (Linux).</li>
-    </ul>
-  </div>
-</div>
+  <!-- Mountain Outlines & Sharp Ridges -->
+  <g class="engrave" stroke="#f5f2f0" stroke-width="2.2" stroke-opacity="0.85">
+    <polyline points="0,410 155,215 265,280 390,192 525,315 620,410"/>
+    <polyline points="335,410 665,86 995,410"/>
+    <polyline points="790,410 950,248 1065,295 1235,152 1400,285 1400,410"/>
+  </g>
 
-<h2 style="color:#8b1e24;">ARSENAL // CLOUD & DEVOPS</h2>
-<div style="display: flex; gap: 10px; flex-wrap: wrap;">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
-  <img src="https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white">
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazon-aws&logoColor=white">
-  <img src="https://img.shields.io/badge/Prometheus-1A2B6E?style=flat-square&logo=prometheus&logoColor=white">
-</div>
-
-<details>
-  <summary><strong style="color:#d64550;">PLUGINS & ANIMATIONS</strong></summary>
-  <ul style="list-style: none; padding-left: 20px;">
-    <li>Snake GitHub Actions (Platane/snk) - À débloquer après 100 commits.</li>
-    <li>Badges CI/CD par dépôt - Intégration prochaine.</li>
-    <li>Cartes stats GitHub - Reculées après les premiers dépôts.</li>
-  </ul>
-</details>
+  <!-- Cross-hatching & Engraving Details -->
+  <g class="engrave engrave-light">
+    <!-- Left Peak Slopes -->
+    <line x1="100" y1="350" x2="160" y2="220"/>
+    <line x1="120" y1="360" x2="180" y2="230"/>
+    <line x1="200" y1="380" x2="260" y2="280"/>
+    <line x1="280" y1="390" x2="340" y2="210"/>
+    <line x1="320" y1="395" x2="380" y2="220"/>
+    <!-- Main Peak Left Slope -->
+    <line x1="420" y1="380" x2="520" y2="150"/>
+    <line x1="460" y1="385" x2="550" y2="160"/>
+    <line x1="500" y1="390" x2="580" y2="170"/>
+    <line x1="540" y1="395" x2="610" y2="100"/>
+    <!-- Main Peak Right Slope -->
+    <line x1="720" y1="100" x2="800" y2="350"/>
+    <line x1="750" y1="110" x2="830" y2="360"/>
+    <line x1="780" y1="120" x2="860" y2="370"/>
+    <line x1="810" y1="130" x2="890" y2="380"/>
+    <!-- Right Peak Slopes -->
+    <line x1="1050" y1="350" x2="1150" y2="180"/>
+    <line x1="1100" y1="360" x2="1200" y2="190"/>
+    <
