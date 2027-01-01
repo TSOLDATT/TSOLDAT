@@ -1,158 +1,61 @@
-<svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 440" width="100%" height="100%">
   <defs>
-    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#140d10" />
-      <stop offset="100%" stop-color="#1d1015" />
-    </linearGradient>
-    <linearGradient id="peakLeftGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#140d10" stop-opacity="0.96" />
-    </linearGradient>
-    <linearGradient id="peakMainGrad" x1="0" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#d64550" stop-opacity="0.92" />
-      <stop offset="50%" stop-color="#8b1e24" stop-opacity="0.96" />
-      <stop offset="100%" stop-color="#140d10" stop-opacity="0.99" />
-    </linearGradient>
-    <linearGradient id="peakRightGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8b1e24" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98" />
-    </linearGradient>
-    <linearGradient id="veilGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#140d10" stop-opacity="0" />
-      <stop offset="50%" stop-color="#f5f2f0" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#140d10" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="bannerClip">
-      <rect x="10" y="10" width="1380" height="420" rx="2" />
-    </clipPath>
+    <pattern id="dither" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#140d10"/>
+      <circle cx="2" cy="2" r="0.8" fill="#f5f2f0" opacity="0.3"/>
+      <circle cx="6" cy="6" r="0.8" fill="#f5f2f0" opacity="0.3"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/>
+    </filter>
     <style>
-      .blizzard-fast { stroke-dasharray: 80 140; animation: driftFast 3s linear infinite; }
-      .blizzard-med  { stroke-dasharray: 50 180; animation: driftMed 4.5s linear infinite; }
-      .blizzard-slow { stroke-dasharray: 30 220; animation: driftSlow 6s linear infinite; }
-      .streak { stroke: #f5f2f0; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 5 10; opacity: 0.65; }
-      .streak-fast { animation: streakDrift 2.6s linear infinite; }
-      .streak-med  { animation: streakDrift 4.2s linear infinite; }
-      .veil { fill: url(#veilGrad); animation: veilSweep 12s ease-in-out infinite alternate; }
-      .flag { transform-box: fill-box; transform-origin: left center; animation: flagFlap 1.8s ease-in-out infinite; }
-      .beacon { animation: beaconPulse 1.4s ease-in-out infinite; }
-      .engrave { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .engrave-light { stroke: #f5f2f0; stroke-width: 0.9; stroke-opacity: 0.25; }
-      .engrave-mid { stroke: #d64550; stroke-width: 1.1; stroke-opacity: 0.4; stroke-dasharray: 3 5; }
-      .engrave-dark { stroke: #8b1e24; stroke-width: 1.2; stroke-opacity: 0.45; stroke-dasharray: 4 6; }
-
-      @keyframes driftFast { 0% { transform: translateX(-220px); } 100% { transform: translateX(420px); } }
-      @keyframes driftMed  { 0% { transform: translateX(-180px); } 100% { transform: translateX(360px); } }
-      @keyframes driftSlow { 0% { transform: translateX(-260px); } 100% { transform: translateX(300px); } }
-      @keyframes streakDrift { 0% { transform: translate(-180px, 24px); } 100% { transform: translate(420px, -28px); } }
-      @keyframes veilSweep  { 0% { transform: translateX(-260px); } 100% { transform: translateX(260px); } }
-      @keyframes flagFlap   { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-12deg) scaleX(0.9); } }
-      @keyframes beaconPulse{ 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @keyframes wind { 0% { transform: translateX(0); } 100% { transform: translateX(20px); } }
+      @keyframes flutter { 0% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } 100% { transform: rotate(0deg); } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+      .wind-layer { animation: wind 4s linear infinite alternate; }
+      .flag-pole { animation: flutter 3s ease-in-out infinite; transform-origin: 1200px 120px; }
+      .telemetry { animation: blink 2s step-start infinite; }
     </style>
   </defs>
-
-  <g clip-path="url(#bannerClip)">
-    <rect width="1400" height="440" fill="url(#skyGrad)" />
-
-    
-    <g fill="none" stroke="#f5f2f0" stroke-opacity="0.06" stroke-width="1">
-      <line x1="0" y1="120" x2="1400" y2="120" />
-      <line x1="0" y1="210" x2="1400" y2="210" />
-      <line x1="0" y1="300" x2="1400" y2="300" />
-    </g>
-
-    
-    <g>
-      <polygon points="0,410 155,215 265,280 390,192 525,315 620,410" fill="url(#peakLeftGrad)" />
-      <polygon points="335,410 665,86 995,410" fill="url(#peakMainGrad)" />
-      <polygon points="665,86 765,215 710,265 865,335 995,410 665,410" fill="#140d10" fill-opacity="0.58" />
-      <polygon points="790,410 950,248 1065,295 1235,152 1400,285 1400,410" fill="url(#peakRightGrad)" />
-    </g>
-
-    
-    <g class="engrave" stroke="#f5f2f0" stroke-width="2.2" stroke-opacity="0.88">
-      <polyline points="0,410 155,215 265,280 390,192 525,315 620,410" />
-      <polyline points="335,410 665,86 995,410" />
-      <polyline points="790,410 950,248 1065,295 1235,152 1400,285 1400,410" />
-    </g>
-
-    
-    <g class="engrave engrave-light">
-      <line x1="100" y1="350" x2="160" y2="220" />
-      <line x1="120" y1="360" x2="180" y2="230" />
-      <line x1="200" y1="380" x2="260" y2="280" />
-      <line x1="280" y1="390" x2="340" y2="210" />
-      <line x1="320" y1="395" x2="380" y2="220" />
-      <line x1="420" y1="380" x2="520" y2="150" />
-      <line x1="460" y1="385" x2="550" y2="160" />
-      <line x1="500" y1="390" x2="580" y2="170" />
-      <line x1="540" y1="395" x2="610" y2="100" />
-      <line x1="720" y1="100" x2="800" y2="350" />
-      <line x1="750" y1="110" x2="830" y2="360" />
-      <line x1="780" y1="120" x2="860" y2="370" />
-      <line x1="810" y1="130" x2="890" y2="380" />
-      <line x1="1050" y1="350" x2="1150" y2="180" />
-      <line x1="1100" y1="360" x2="1200" y2="190" />
-      <line x1="1160" y1="370" x2="1250" y2="170" />
-    </g>
-
-    <g class="engrave engrave-mid">
-      <line x1="60" y1="372" x2="280" y2="372" />
-      <line x1="1020" y1="372" x2="1340" y2="372" />
-    </g>
-
-    <g class="engrave engrave-dark">
-      <line x1="90" y1="388" x2="340" y2="388" />
-      <line x1="1060" y1="388" x2="1310" y2="388" />
-    </g>
-
-    
-    <rect x="-260" y="0" width="1920" height="440" class="veil" />
-
-    
-    <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
-      <path class="blizzard-fast" d="M -200,70 Q 250,105 700,130 T 1650,150" stroke-width="2.2" stroke-opacity="0.38" />
-      <path class="blizzard-med" d="M -240,145 Q 320,175 840,195 T 1680,210" stroke-width="1.6" stroke-opacity="0.32" />
-      <path class="blizzard-slow" d="M -280,235 Q 280,255 780,275 T 1650,295" stroke-width="1.4" stroke-opacity="0.24" />
-    </g>
-
-    <g class="streak streak-fast">
-      <line x1="140" y1="90" x2="175" y2="82" />
-      <line x1="420" y1="130" x2="465" y2="119" />
-      <line x1="790" y1="110" x2="835" y2="99" />
-      <line x1="1110" y1="150" x2="1150" y2="140" />
-    </g>
-    <g class="streak streak-med">
-      <line x1="250" y1="190" x2="290" y2="181" />
-      <line x1="590" y1="220" x2="635" y2="210" />
-      <line x1="940" y1="185" x2="985" y2="175" />
-      <line x1="1240" y1="230" x2="1285" y2="220" />
-    </g>
-
-    
-    <g transform="translate(665, 86)">
-      <line x1="0" y1="0" x2="0" y2="-52" stroke="#f5f2f0" stroke-width="2.6" />
-      <circle cx="0" cy="-52" r="4.2" fill="#d64550" class="beacon" />
-      <polygon class="flag" points="0,-50 58,-36 0,-22" fill="#d64550" />
-      <g transform="translate(76, -54)">
-        <rect x="0" y="0" width="136" height="60" rx="4" fill="#140d10" stroke="#d64550" stroke-width="1.6" />
-        <text x="68" y="21" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#d64550">CHK-00 // 0M</text>
-        <text x="68" y="39" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#f5f2f0">BASE CAMP</text>
-        <text x="68" y="52" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#f5f2f0" fill-opacity="0.75">CELESTE · DEVOPS</text>
-      </g>
-    </g>
-
-    
-    <line x1="0" y1="360" x2="1400" y2="360" stroke="#d64550" stroke-width="1.6">
-      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite" />
-    </line>
-
-    
-    <text x="52" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="52" font-weight="800" letter-spacing="6" fill="#f5f2f0">TSOLDAT</text>
-    <text x="54" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="2.5" fill="#d64550">0M // CLOUD &amp; DEVOPS ASCENSION</text>
-    <text x="52" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.6" fill="#f5f2f0">SAVE FILE // 0M · BREATHE, THEN PUSH</text>
-    <text x="1348" y="418" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#d64550">ALT 0000M · COMMITS 0</text>
+  <!-- Background -->
+  <rect width="1400" height="440" fill="#140d10"/>
+  <!-- Dither overlay -->
+  <rect width="1400" height="440" fill="url(#dither)"/>
+  <!-- Grain -->
+  <rect width="1400" height="440" filter="url(#grain)" opacity="0.15"/>
+  <!-- Mountain relief (simplified but detailed paths) -->
+  <g stroke-width="1.2" fill="none" opacity="0.85">
+    <path d="M0,350 Q150,200 300,280 T600,180 T900,250 T1200,150 T1400,220" stroke="#f5f2f0"/>
+    <path d="M0,360 Q180,220 350,290 T650,190 T950,260 T1250,160 T1400,230" stroke="#d64550" opacity="0.7"/>
+    <path d="M0,370 Q200,240 400,310 T700,210 T1000,280 T1300,180 T1400,240" stroke="#8b1e24" opacity="0.5"/>
+    <!-- Topographic lines & vertical markers -->
+    <path d="M100,300 L100,100 M250,280 L250,80 M400,290 L400,90 M550,270 L550,70 M700,280 L700,100 M850,260 L850,60 M1000,270 L1000,90 M1150,250 L1150,50" stroke="#f5f2f0" opacity="0.3" stroke-dasharray="4 8"/>
   </g>
-
-  
-  <rect x="10" y="10" width="1380" height="420" rx="2" fill="none" stroke="#8b1e24" stroke-width="2" />
+  <!-- Blizzard layers -->
+  <g class="wind-layer" opacity="0.4">
+    <path d="M-50,100 Q300,80 600,120 T1200,100" stroke="#f5f2f0" stroke-width="2" fill="none"/>
+    <path d="M-50,120 Q350,100 650,140 T1250,120" stroke="#d64550" stroke-width="1.5" fill="none"/>
+  </g>
+  <!-- Particles -->
+  <g fill="#f5f2f0" opacity="0.6">
+    <circle cx="200" cy="150" r="1.5"><animate attributeName="cy" values="150;130;150" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="450" cy="180" r="1"><animate attributeName="cy" values="180;160;180" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="750" cy="120" r="2"><animate attributeName="cy" values="120;100;120" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1050" cy="140" r="1.2"><animate attributeName="cy" values="140;125;140" dur="3.5s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- Flag -->
+  <g class="flag-pole">
+    <line x1="1200" y1="120" x2="1200" y2="60" stroke="#f5f2f0" stroke-width="2"/>
+    <path d="M1200,60 L1240,70 L1200,80 Z" fill="#8b1e24"/>
+    <text x="1245" y="74" fill="#f5f2f0" font-family="monospace" font-size="10">CHK-00 · 0M</text>
+  </g>
+  <!-- Typography -->
+  <text x="60" y="80" fill="#f5f2f0" font-family="monospace" font-size="48" font-weight="bold" letter-spacing="2">TSOLDAT</text>
+  <text x="60" y="115" fill="#d64550" font-family="monospace" font-size="16" letter-spacing="1">0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH</text>
+  <text x="60" y="390" fill="#8b1e24" font-family="monospace" font-size="12" letter-spacing="1">PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS</text>
+  <text x="60" y="415" fill="#f5f2f0" font-family="monospace" font-size="12" letter-spacing="1">COMMITS 0 · DAY 0</text>
+  <!-- Double border -->
+  <rect x="10" y="10" width="1380" height="420" fill="none" stroke="#8b1e24" stroke-width="2"/>
+  <rect x="16" y="16" width="1368" height="408" fill="none" stroke="#f5f2f0" stroke-width="1" opacity="0.4"/>
 </svg>
