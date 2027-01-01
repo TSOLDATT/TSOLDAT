@@ -1,77 +1,69 @@
 <svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
   <!-- Fond sombre -->
   <rect width="1400" height="440" fill="#140d10"/>
+  
+  <!-- --- MONTAGNE EN GRAVURE --- -->
+  <g id="mountains" fill="none">
+    <!-- Arêtes principales (Rouge Sang) -->
+    <path d="M-50,440 L380,180 L550,440 Z" stroke="#8b1e24" stroke-width="1.5"/>
+    <path d="M400,440 L850,30 L1250,440 Z" stroke="#8b1e24" stroke-width="2.5"/>
+    <path d="M1000,440 L1400,200 L1450,440 Z" stroke="#8b1e24" stroke-width="1.5"/>
+    
+    <!-- Hachures / Cross-hatching (Ombrages versants) -->
+    <g stroke="#d64550" stroke-width="0.4" opacity="0.6">
+      <path d="M350,220 L380,250 M370,230 L400,260 M390,240 L420,270" />
+      <path d="M450,350 L480,380 M470,360 L500,390 M490,370 L520,400" />
+      <path d="M800,100 L830,130 M820,110 L850,140 M840,120 L870,150" />
+      <path d="M1100,300 L1130,330 M1120,310 L1150,340 M1140,320 L1170,350" />
+    </g>
 
-  <!-- Gravure de montagne (3 pics) -->
-  <g stroke="#8b1e24" stroke-width="1" fill="none">
-    <!-- Pic gauche -->
-    <path d="M100,300 C200,150 300,200 400,180 L400,350 Z"/>
-    <!-- Pic central (sommet principal) -->
-    <path d="M400,180 C600,100 800,150 1000,120 L1000,350 Z"/>
-    <!-- Pic droit -->
-    <path d="M1000,120 C1100,150 1200,100 1300,130 L1300,350 Z"/>
+    <!-- Courbes d'altitude (Pointillés) -->
+    <path d="M100,350 Q400,280 700,350" stroke="#f5f2f0" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.4"/>
+    <path d="M200,400 Q600,320 1000,400" stroke="#f5f2f0" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.4"/>
+  </g>g>
 
-    <!-- Courbes d'altitude (pointillés/tirets) -->
-    <path d="M100,250 L400,200" stroke-dasharray="5,5"/>
-    <path d="M400,200 L800,150" stroke-dasharray="5,5"/>
-    <path d="M800,150 L1300,180" stroke-dasharray="5,5"/>
-
-    <!-- Hachures par versant (sans fill sur <g>) -->
-    <path d="M150,220 L180,220 M180,225 L210,225" stroke="#d64550" stroke-width="0.5"/>
-    <path d="M500,180 L530,180 M530,185 L560,185" stroke="#d64550" stroke-width="0.5"/>
-    <path d="M900,160 L930,160 M930,165 L960,165" stroke="#d64550" stroke-width="0.5"/>
-  </g>
-
-  <!-- Blizzard multicouche -->
-  <g>
-    <!-- Rafales courbes (3 vitesses) -->
-    <path d="M200,200 C300,180 400,220 500,200" stroke="#f5f2f0" stroke-width="0.5" opacity="0.6">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 5,0; 0,0" dur="2s" repeatCount="indefinite"/>
-    </path>
-    <path d="M300,220 C400,200 500,240 600,220" stroke="#f5f2f0" stroke-width="0.5" opacity="0.6">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 3,0; 0,0" dur="3s" repeatCount="indefinite"/>
-    </path>
-    <path d="M400,240 C500,220 600,260 700,240" stroke="#f5f2f0" stroke-width="0.5" opacity="0.6">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 2,0; 0,0" dur="4s" repeatCount="indefinite"/>
-    </path>
-
-    <!-- Micro-traînées diagonales -->
-    <path d="M100,300 L150,320" stroke="#f5f2f0" stroke-width="0.3" opacity="0.4">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 10,0; 0,0" dur="5s" repeatCount="indefinite"/>
-    </path>
-    <path d="M120,310 L170,330" stroke="#f5f2f0" stroke-width="0.3" opacity="0.4">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 8,0; 0,0" dur="6s" repeatCount="indefinite"/>
-    </path>
-
+  <!-- --- BLIZZARD MULTICOUCHE --- -->
+  <g id="blizzard">
+    <!-- Rafales courbes (Vitesse 1) -->
+    <g fill="none" stroke="#d64550" stroke-width="0.8" opacity="0.3">
+      <path d="M-100,100 Q200,150 400,120" /><path d="M300,200 Q500,250 700,220" /><path d="M900,150 Q1100,200 1300,180" />
+      <animateTransform attributeName="transform" type="translate" values="-1400 0; 0 0" dur="15s" repeatCount="indefinite" />
+    </g>
+    <!-- Micro-traînées (Vitesse 2) -->
+    <g fill="none" stroke="#8b1e24" stroke-width="0.5" opacity="0.5">
+      <path d="M100,300 L150,340 M500,250 L550,290 M900,200 L950,240 M1200,150 L1250,190" />
+      <animateTransform attributeName="transform" type="translate" values="0 -1400; 0 0" dur="10s" repeatCount="indefinite" />
+    </g>
     <!-- Voile de poudrerie basse -->
-    <path d="M0,400 L1400,400" stroke="#f5f2f0" stroke-width="0.2" opacity="0.2">
-      <animate attributeName="d" values="M0,400 L1400,400; M0,400 L1400,410; M0,400 L1400,400" dur="4s" repeatCount="indefinite"/>
-    </path>
+    <path d="M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z" fill="#f5f2f0" opacity="0.05">
+      <animate attributeName="d" values="M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z; M0,430 Q350,390 700,440 Q1050,400 1400,450 L1400,440 L0,440 Z; M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z" dur="8s" repeatCount="indefinite" />
+    </g>
   </g>
 
-  <!-- Drapeau checkpoint CHK-00 -->
-  <g transform="translate(700, 100)">
-    <rect x="0" y="0" width="60" height="80" fill="#f5f2f0" rx="2"/>
-    <text x="30" y="20" font-family="monospace" font-size="10" fill="#140d10">CHK-00</text>
-    <text x="10" y="35" font-family="monospace" font-size="8" fill="#140d10">0M</text>
-    <text x="10" y="45" font-family="monospace" font-size="8" fill="#140d10">BASE</text>
-    <text x="10" y="55" font-family="monospace" font-size="8" fill="#140d10">CAMP</text>
+  <!-- --- ÉLÉMENTS D'INTERFACE --- -->
+  <!-- Drapeau Checkpoint -->
+  <g transform="translate(800, 30)">
+    <rect width="80" height="60" fill="#f5f2f0" rx="2"/>
+    <rect width="80" height="10" fill="#8b1e24" />
+    <text x="10" y="35" font-family="monospace" font-size="10" fill="#140d10" font-weight="bold">CHK-00</text>
+    <text x="10" y="48" font-family="monospace" font-size="6" fill="#140d10">0M &middot; BASE</text>
+    <text x="10" y="56" font-family="monospace" font-size="6" fill="#140d10">CAMP</text>
+    <path d="M0,0 L-30,20 L-30,50 L0,60 Z" fill="#8b1e24" /> <!-- Mât -->
   </g>
 
-  <!-- Cartouche télémétrie pulsée -->
-  <g transform="translate(700, 180)">
-    <rect x="0" y="0" width="80" height="20" fill="none" stroke="#d64550" stroke-width="1"/>
-    <text x="40" y="15" font-family="monospace" font-size="10" fill="#f5f2f0" text-anchor="middle">0M · BASE CAMP</text>
-    <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
-  </g>
+  <!-- Balise de télémétrie pulsée -->
+  <circle cx="1100" cy="250" r="3" fill="#d64550">
+    <animate attributeName="r" values="3;8;3" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
+  </circle>
 
-  <!-- Typographie monospace -->
-  <text x="50" y="50" font-family="monospace" font-size="36" fill="#f5f2f0" font-weight="bold">TSOLDAT</text>
-  <text x="50" y="80" font-family="monospace" font-size="12" fill="#f5f2f0">0M // CLOUD &amp; DEVOPS ASCENSION</text>
+  <!-- --- TYPOGRAPHIE --- -->
+  <!-- Titre Principal -->
+  <text x="60" y="100" font-family="monospace" font-size="72" font-weight="bold" fill="#f5f2f0" letter-spacing="4">TSOLDAT</text>
+  <text x="60" y="135" font-family="monospace" font-size="18" fill="#d64550">0M // CLOUD &amp; DEVOPS ASCENSION</text>
 
   <!-- Bande basse -->
-  <g transform="translate(0, 400)">
-    <text x="50" y="20" font-family="monospace" font-size="12" fill="#f5f2f0">SAVE FILE // 0M · BREATHE, THEN PUSH</text>
-    <text x="1200" y="20" font-family="monospace" font-size="12" fill="#f5f2f0" text-anchor="end">ALT 0000M · COMMITS 0</text>
-  </g>
+  <rect x="0" y="400" width="1400" height="40" fill="#140d10" stroke="#d64550" stroke-width="0.5"/>
+  <text x="60" y="428" font-family="monospace" font-size="12" fill="#f5f2f0">SAVE FILE // 0M &middot; BREATHE, THEN PUSH</text>
+  <text x="1250" y="428" font-family="monospace" font-size="12" fill="#f5f2f0" text-anchor="end">ALT 0000M &middot; COMMITS 0</text>
 </svg>
