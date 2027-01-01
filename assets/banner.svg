@@ -1,69 +1,46 @@
-<svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
-  <!-- Fond sombre -->
-  <rect width="1400" height="440" fill="#140d10"/>
-  
-  <!-- --- MONTAGNE EN GRAVURE --- -->
-  <g id="mountains" fill="none">
-    <!-- Arêtes principales (Rouge Sang) -->
-    <path d="M-50,440 L380,180 L550,440 Z" stroke="#8b1e24" stroke-width="1.5"/>
-    <path d="M400,440 L850,30 L1250,440 Z" stroke="#8b1e24" stroke-width="2.5"/>
-    <path d="M1000,440 L1400,200 L1450,440 Z" stroke="#8b1e24" stroke-width="1.5"/>
-    
-    <!-- Hachures / Cross-hatching (Ombrages versants) -->
-    <g stroke="#d64550" stroke-width="0.4" opacity="0.6">
-      <path d="M350,220 L380,250 M370,230 L400,260 M390,240 L420,270" />
-      <path d="M450,350 L480,380 M470,360 L500,390 M490,370 L520,400" />
-      <path d="M800,100 L830,130 M820,110 L850,140 M840,120 L870,150" />
-      <path d="M1100,300 L1130,330 M1120,310 L1150,340 M1140,320 L1170,350" />
-    </g>
+<!--
+  Palette : #140d10, #8b1e24, #d64550, #f5f2f0
+-->
+<p align="center">
+  <img src="assets/banner.svg" alt="TSOLDAT Banner" width="1400" height="440"/>
+  <br/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=F5F2F0&center=true&vCenter=true&width=435&lines=CHK-00%2F%2F+SAVE+FILE;CLOUD+%26+DEVOPS" alt="Typing SVG"/>
+</p>
 
-    <!-- Courbes d'altitude (Pointillés) -->
-    <path d="M100,350 Q400,280 700,350" stroke="#f5f2f0" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.4"/>
-    <path d="M200,400 Q600,320 1000,400" stroke="#f5f2f0" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.4"/>
-  </g>g>
+---
 
-  <!-- --- BLIZZARD MULTICOUCHE --- -->
-  <g id="blizzard">
-    <!-- Rafales courbes (Vitesse 1) -->
-    <g fill="none" stroke="#d64550" stroke-width="0.8" opacity="0.3">
-      <path d="M-100,100 Q200,150 400,120" /><path d="M300,200 Q500,250 700,220" /><path d="M900,150 Q1100,200 1300,180" />
-      <animateTransform attributeName="transform" type="translate" values="-1400 0; 0 0" dur="15s" repeatCount="indefinite" />
-    </g>
-    <!-- Micro-traînées (Vitesse 2) -->
-    <g fill="none" stroke="#8b1e24" stroke-width="0.5" opacity="0.5">
-      <path d="M100,300 L150,340 M500,250 L550,290 M900,200 L950,240 M1200,150 L1250,190" />
-      <animateTransform attributeName="transform" type="translate" values="0 -1400; 0 0" dur="10s" repeatCount="indefinite" />
-    </g>
-    <!-- Voile de poudrerie basse -->
-    <path d="M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z" fill="#f5f2f0" opacity="0.05">
-      <animate attributeName="d" values="M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z; M0,430 Q350,390 700,440 Q1050,400 1400,450 L1400,440 L0,440 Z; M0,420 Q350,380 700,430 Q1050,390 1400,440 L1400,440 L0,440 Z" dur="8s" repeatCount="indefinite" />
-    </g>
-  </g>
+<details open>
+  <summary><b>SAVE FILE // JOURNAL DE BORD</b></summary>
 
-  <!-- --- ÉLÉMENTS D'INTERFACE --- -->
-  <!-- Drapeau Checkpoint -->
-  <g transform="translate(800, 30)">
-    <rect width="80" height="60" fill="#f5f2f0" rx="2"/>
-    <rect width="80" height="10" fill="#8b1e24" />
-    <text x="10" y="35" font-family="monospace" font-size="10" fill="#140d10" font-weight="bold">CHK-00</text>
-    <text x="10" y="48" font-family="monospace" font-size="6" fill="#140d10">0M &middot; BASE</text>
-    <text x="10" y="56" font-family="monospace" font-size="6" fill="#140d10">CAMP</text>
-    <path d="M0,0 L-30,20 L-30,50 L0,60 Z" fill="#8b1e24" /> <!-- Mât -->
-  </g>
+  - **Checkpoint 01** : Linux (Ubuntu 22.04) + réseau (iptables/nftables). <a href="https://github.com/TSOLDATT/linux-setup">Dépôt</a>.
+  - **Checkpoint 02** : Docker + GitHub Actions pour Nginx. <a href="https://github.com/TSOLDATT/docker-nginx-ci">Dépôt</a>.
+  - **Checkpoint 03** : Terraform AWS (EC2 + VPC). <a href="https://github.com/TSOLDATT/terraform-aws-basic">Dépôt</a>.
+  - **Checkpoint 04** : Observabilité (Prometheus + Grafana). <a href="https://github.com/TSOLDATT/observability-stack">Dépôt</a>.
+</details>
 
-  <!-- Balise de télémétrie pulsée -->
-  <circle cx="1100" cy="250" r="3" fill="#d64550">
-    <animate attributeName="r" values="3;8;3" dur="2s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
-  </circle>
+<details>
+  <summary><b>SUMMIT LOG</b></summary>
 
-  <!-- --- TYPOGRAPHIE --- -->
-  <!-- Titre Principal -->
-  <text x="60" y="100" font-family="monospace" font-size="72" font-weight="bold" fill="#f5f2f0" letter-spacing="4">TSOLDAT</text>
-  <text x="60" y="135" font-family="monospace" font-size="18" fill="#d64550">0M // CLOUD &amp; DEVOPS ASCENSION</text>
+  - **Télémétrie** : 0/4 checkpoints validés.
+  - **Prochaine étape** : Checkpoint 01 (Linux).
+</details>
 
-  <!-- Bande basse -->
-  <rect x="0" y="400" width="1400" height="40" fill="#140d10" stroke="#d64550" stroke-width="0.5"/>
-  <text x="60" y="428" font-family="monospace" font-size="12" fill="#f5f2f0">SAVE FILE // 0M &middot; BREATHE, THEN PUSH</text>
-  <text x="1250" y="428" font-family="monospace" font-size="12" fill="#f5f2f0" text-anchor="end">ALT 0000M &middot; COMMITS 0</text>
-</svg>
+---
+
+### ARSENAL // CLOUD & DEVOPS
+
+<p>
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img src="https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white">
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazon-aws&logoColor=white">
+  <img src="https://img.shields.io/badge/Prometheus-1A2B6E?style=flat-square&logo=prometheus&logoColor=white">
+</p>
+
+<details>
+  <summary><b>PLUGINS & ANIMATIONS</b></summary>
+
+  - Snake GitHub Actions (Platane/snk) - À débloquer après 100 commits.
+  - Badges CI/CD par dépôt - Intégration prochaine.
+  - Cartes stats GitHub - Reculées après les premiers dépôts.
+</details>
