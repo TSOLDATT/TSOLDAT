@@ -1,93 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1400" height="440" viewBox="0 0 1400 440" version="1.1" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="1400" height="440" fill="#140d10"/>
-  
-  <!-- Double border line -->
-  <rect width="1396" height="436" fill="none" stroke="#8b1e24" stroke-width="2"/>
-  <rect width="1392" height="432" fill="none" stroke="#d64550" stroke-width="1"/>
-  
-  <!-- Mountain layers (multilayer engraving) -->
-  <path points="1400,440 1400,0 0 0" fill="#8b1e24"/>
-  <path points="1350,440 1350,200 0 200" fill="#d64550"/>
-  <path points="1300,440 1300,350 0 350" fill="#8b1e24"/>
-  <path points="1250,440 1250,300 0 300" fill="#d64550"/>
-  <path points="1200,440 1200,250 0 250" fill="#8b1e24"/>
-  <path points="1150,440 1150,280 0 280" fill="#d64550"/>
-  <path points="1100,440 1100,220 0 220" fill="#8b1e24"/>
-  <path points="1050,440 1050,340 0 340" fill="#d64550"/>
-  <path points="1000,440 1000,180 0 180" fill="#8b1e24"/>
-  <path points="950,440 950,310 0 310" fill="#d64550"/>
-  <path points="900,440 900,260 0 260" fill="#8b1e24"/>
-  <path points="850,440 850,380 0 380" fill="#d64550"/>
-  <path points="800,440 800,200 0 200" fill="#8b1e24"/>
-  <path points="750,440 750,330 0 330" fill="#d64550"/>
-  <path points="700,440 700,170 0 170" fill="#8b1e24"/>
-  <path points="650,440 650,360 0 360" fill="#d64550"/>
-  <path points="600,440 600,220 0 220" fill="#8b1e24"/>
-  <path points="550,440 550,390 0 390" fill="#d64550"/>
-  <path points="500,440 500,150 0 150" fill="#8b1e24"/>
-  <path points="450,440 450,370 0 370" fill="#d64550"/>
-  <path points="400,440 400,120 0 120" fill="#8b1e24"/>
-  <path points="350,440 350,340 0 340" fill="#d64550"/>
-  <path points="300,440 300,180 0 180" fill="#8b1e24"/>
-  <path points="250,440 250,300 0 300" fill="#d64550"/>
-  <path points="200,440 200,140 0 140" fill="#8b1e24"/>
-  <path points="150,440 150,260 0 260" fill="#d64550"/>
-  <path points="100,440 100,100 0 100" fill="#8b1e24"/>
-  <path points="50,440 50,220 0 220" fill="#d64550"/>
-  <path points="0,440 0,0 0 0" fill="#8b1e24"/>
-  
-  <!-- Topo lines (vertical reference lines) -->
-  <g stroke="#4a2c36" stroke-width="1">
-    <line x1="200" y1="0" x2="200" y2="440"/>
-    <line x1="400" y1="0" x2="400" y2="440"/>
-    <line x1="600" y1="0" x2="600" y2="440"/>
-    <line x1="800" y1="0" x2="800" y2="440"/>
-    <line x1="1000" y1="0" x2="1000" y2="440"/>
-    <line x1="1200" y1="0" x2="1200" y2="440"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 440" width="1400" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">TSOLDAT — Plate 00 Base Camp Banner</title>
+  <desc id="desc">Engraved mountain profile for TSOLDAT at Checkpoint 00, 0M elevation, Day 0, blizzard animated.</desc>
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d080a"/>
+      <stop offset="60%" stop-color="#140d10"/>
+      <stop offset="100%" stop-color="#221116"/>
+    </linearGradient>
+    <linearGradient id="peakWash" x1="25%" y1="15%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#f5f2f0" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#d64550" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8b1e24" stop-opacity="0.04"/>
+    </linearGradient>
+    <pattern id="hatchFine" width="8" height="8" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8b1e24" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="crossHatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 0 10 L 10 0 M -2 2 L 2 -2 M 8 12 L 12 8" stroke="#d64550" stroke-width="0.65" stroke-opacity="0.24"/>
+    </pattern>
+    <pattern id="ditherGrid" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#f5f2f0" fill-opacity="0.15"/>
+      <rect x="3" y="3" width="1.5" height="1.5" fill="#d64550" fill-opacity="0.28"/>
+    </pattern>
+    <clipPath id="plateClip">
+      <rect x="18" y="18" width="1364" height="404" rx="2"/>
+    </clipPath>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .wind-slow { animation: driftSlow 11s linear infinite; }
+      .wind-mid { animation: driftMid 7.5s linear infinite; }
+      .wind-fast { animation: driftFast 5.2s linear infinite; }
+      .flag-wave { transform-origin: 736px 96px; animation: flagFlutter 2.4s ease-in-out infinite; }
+      @keyframes driftSlow { 0% { transform: translateX(-140px); opacity: 0; } 15% { opacity: 0.7; } 85% { opacity: 0.7; } 100% { transform: translateX(180px); opacity: 0; } }
+      @keyframes driftMid { 0% { transform: translateX(-220px); opacity: 0; } 20% { opacity: 0.85; } 80% { opacity: 0.85; } 100% { transform: translateX(260px); opacity: 0; } }
+      @keyframes driftFast { 0% { transform: translateX(-320px); opacity: 0; } 18% { opacity: 0.9; } 82% { opacity: 0.9; } 100% { transform: translateX(360px); opacity: 0; } }
+      @keyframes flagFlutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-5deg) scaleX(0.95); } }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="440" fill="#140d10"/>
+
+  <g clip-path="url(#plateClip)">
+    <rect x="18" y="18" width="1364" height="404" fill="url(#skyGrad)"/>
+
+    <!-- topo vertical dashed reference lines -->
+    <g fill="none" stroke="#d64550" stroke-opacity="0.22" stroke-width="1">
+      <line x1="200" y1="18" x2="200" y2="422" stroke-dasharray="2 14"/>
+      <line x1="400" y1="18" x2="400" y2="422" stroke-dasharray="1 18"/>
+      <line x1="600" y1="18" x2="600" y2="422" stroke-dasharray="3 12"/>
+      <line x1="736" y1="18" x2="736" y2="422" stroke-dasharray="4 8"/>
+      <line x1="800" y1="18" x2="800" y2="422" stroke-dasharray="2 14"/>
+      <line x1="1000" y1="18" x2="1000" y2="422" stroke-dasharray="1 16"/>
+      <line x1="1200" y1="18" x2="1200" y2="422" stroke-dasharray="2 14"/>
+    </g>
+
+    <!-- altitude snow particles -->
+    <g class="wind-slow"><circle cx="120" cy="70" r="2.5" fill="#f5f2f0" opacity="0.7"/></g>
+    <g class="wind-mid"><circle cx="520" cy="120" r="2" fill="#f5f2f0" opacity="0.85"/></g>
+    <g class="wind-fast"><circle cx="980" cy="60" r="2.5" fill="#f5f2f0" opacity="0.9"/></g>
+
+    <!-- mountain layer 1 (bottom) -->
+    <path d="M 18 422 L 18 372 L 118 292 L 184 316 L 296 218 L 368 254 L 478 158 L 552 198 L 656 126 L 736 96 L 828 164 L 916 138 L 1038 222 L 1136 184 L 1262 272 L 1382 238 L 1382 422 Z" fill="#1d1115"/>
+    <!-- mountain layer 2 -->
+    <path d="M 18 422 L 18 408 L 154 334 L 228 352 L 348 256 L 434 294 L 586 184 L 668 222 L 736 112 L 802 214 L 892 178 L 1018 278 L 1118 242 L 1234 328 L 1382 292 L 1382 422 Z" fill="#160c10"/>
+    <!-- mountain layer 3 (top) -->
+    <path d="M 18 440 L 250 200 L 500 320 L 736 140 L 950 300 L 1200 180 L 1382 240 L 1382 440 Z" fill="url(#hatchFine)"/>
+
+    <!-- ridge edges (open, fill none) -->
+    <path d="M 18 372 L 118 292 L 184 316 L 296 218 L 368 254 L 478 158 L 552 198 L 656 126 L 736 96 L 828 164 L 916 138 L 1038 222 L 1136 184 L 1262 272 L 1382 238" fill="none" stroke="#f5f2f0" stroke-width="1.6" stroke-opacity="0.72"/>
+    <path d="M 18 408 L 154 334 L 228 352 L 348 256 L 434 294 L 586 184 L 668 222 L 736 112 L 802 214 L 892 178 L 1018 278 L 1118 242 L 1234 328 L 1382 292" fill="none" stroke="#f5f2f0" stroke-width="1.2" stroke-opacity="0.5"/>
+    <path d="M 250 200 L 500 320 L 736 140 L 950 300 L 1200 180 L 1382 240" fill="none" stroke="#d64550" stroke-width="1.2" stroke-opacity="0.65"/>
+    <path d="M 736 96 L 718 168 L 682 236 L 642 318 L 598 392" fill="none" stroke="#f5f2f0" stroke-width="1.2" stroke-opacity="0.45"/>
+    <path d="M 736 96 L 764 176 L 814 248 L 876 322 L 954 398" fill="none" stroke="#d64550" stroke-width="1.2" stroke-opacity="0.65"/>
+    <path d="M 736 140 L 736 112" fill="none" stroke="#f5f2f0" stroke-width="1.4"/>
+
+    <!-- topo curves (animated wind) -->
+    <g fill="none" stroke-linecap="round">
+      <g class="wind-slow">
+        <path d="M 80 144 Q 290 124 520 148 T 990 138" stroke="#f5f2f0" stroke-opacity="0.16" stroke-width="1.1"/>
+      </g>
+      <g class="wind-mid">
+        <path d="M 140 232 Q 390 206 670 236 T 1180 220" stroke="#d64550" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="28 14 6 14"/>
+      </g>
+      <g class="wind-fast">
+        <path d="M 220 330 Q 520 308 820 334 T 1350 322" stroke="#f5f2f0" stroke-opacity="0.38" stroke-width="1.3" stroke-dasharray="42 18"/>
+      </g>
+    </g>
+
+    <!-- dither strip -->
+    <rect x="18" y="346" width="1364" height="44" fill="url(#ditherGrid)"/>
+
+    <!-- flag at summit -->
+    <g>
+      <line x1="736" y1="54" x2="736" y2="104" stroke="#f5f2f0" stroke-width="1.8"/>
+      <g class="flag-wave">
+        <polygon points="736,57 812,68 736,80" fill="#8b1e24" stroke="#d64550" stroke-width="1"/>
+        <text x="743" y="72" class="mono" font-size="9.5" fill="#f5f2f0" letter-spacing="1.2">CHK-00 · 0M</text>
+      </g>
+    </g>
+
+    <!-- texts -->
+    <g transform="translate(52, 64)">
+      <text x="0" y="0" class="mono" font-size="11" fill="#d64550" letter-spacing="3">PLATE 00 // BASE CAMP</text>
+      <text x="0" y="42" class="mono" font-size="40" font-weight="700" fill="#f5f2f0" letter-spacing="5">TSOLDAT</text>
+      <text x="0" y="68" class="mono" font-size="12.5" fill="#f5f2f0" fill-opacity="0.82" letter-spacing="1.6">0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH</text>
+      <line x1="0" y1="80" x2="364" y2="80" stroke="#8b1e24" stroke-width="1.2"/>
+    </g>
   </g>
-  
-  <!-- Pixel dithering / grain effect (small rectangles) -->
-  <g fill="#8b1e24" opacity="0.3">
-    <rect x="10" y="10" width="2" height="2"/>
-    <rect x="40" y="30" width="2" height="2"/>
-    <rect x="150" y="50" width="2" height="2"/>
-    <rect x="300" y="70" width="2" height="2"/>
-    <rect x="550" y="120" width="2" height="2"/>
-    <rect x="800" y="180" width="2" height="2"/>
-    <rect x="1100" y="250" width="2" height="2"/>
-    <rect x="1300" y="320" width="2" height="2"/>
-  </g>
-  
-  <!-- Animated blizzard (SMIL) -->
-  <g fill="#f5f2f0" opacity="0.6">
-    <text x="20" y="30" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
-    <animate attributeName="x" from="1400" to="-140" dur="5s" repeatCount="indefinite"/>
-    <text x="40" y="50" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
-    <animate attributeName="x" from="1400" to="-140" dur="7s" repeatCount="indefinite" begin="2s"/>
-    <text x="60" y="70" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
-    <animate attributeName="x" from="1400" to="-140" dur="6s" repeatCount="indefinite" begin="4s"/>
-    <text x="80" y="90" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
-    <animate attributeName="x" from="1400" to="-140" dur="8s" repeatCount="indefinite" begin="6s"/>
-  </g>
-  
-  <!-- Checkpoint flag at summit -->
-  <g fill="#f5f2f0">
-    <text x="690" y="120" font-family="Verdana,Geneva,sans-serif" font-size="14" fill="#8b1e24">CHK-00 · 0M</text>
-  </g>
-  
-  <!-- Main text elements -->
-  <g fill="#f5f2f0" font-family="Verdana,Geneva,sans-serif">
-    <!-- TSOLDAT -->
-    <text x="20" y="380" font-size="28">TSOLDAT</text>
-    <!-- 0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH -->
-    <text x="20" y="400" font-size="16">0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH</text>
-  </g>
-  
-  <!-- Plate text -->
-  <g fill="#f5f2f0" font-family="Verdana,Geneva,sans-serif" font-size="14">
-    <text x="20" y="20">PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS</text>
-    <text x="20" y="35">COMMITS 0 · DAY 0</text>
-  </g>
+
+  <!-- double frame -->
+  <rect x="12" y="12" width="1376" height="416" rx="2" fill="none" stroke="#8b1e24" stroke-width="1.5"/>
+  <rect x="18" y="18" width="1364" height="404" rx="2" fill="none" stroke="#f5f2f0" stroke-opacity="0.38" stroke-width="1"/>
+
+  <text x="52" y="410" class="mono" font-size="11" fill="#f5f2f0" letter-spacing="1.6">PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS</text>
+  <text x="1348" y="410" text-anchor="end" class="mono" font-size="11" fill="#d64550" letter-spacing="2">COMMITS 0 · DAY 0</text>
 </svg>
