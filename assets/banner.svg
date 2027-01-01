@@ -1,88 +1,93 @@
-@echo off
-title TSOLDAT - Banner Profil
-mode con: cols=120 lines=30
-color 0f
-cls
-setlocal enabledelayedexpansion
-
-echo.
-echo ========================================================================
-echo ==           TSOLDAT - BANNIERE GITHUB - PROFIL DEVOPS & CLOUD         ==
-echo ========================================================================
-echo.
-
-REM --- FOND ---
-echo  [Fond sombre : #140d10]
-
-REM --- CHAÎNES DE MONTAIGNE (gravure en caractères ASCII) ---
-echo.
-echo  [Premiere range - lointaine]
-for /L %i in (1,1,4) do (
-    set /a "x=%i*25+100"
-    set /a "y1=%i*8+340"
-    set /a "y2=%i*12+390"
-    echo  M100 380 Q!x! !y1!,!x!+80 !y1!-20 Q !x!+160 !y1! Q !x!+240 !y2!
-)
-
-echo.
-echo  [Deuxieme range - moyenne]
-for /L %i in (1,1,4) do (
-    set /a "x=%i*25+80"
-    set /a "y1=%i*6+355"
-    set /a "y2=%i*10+400"
-    echo  M80 390 Q!x! !y1!,!x!+120 !y1!-10 Q !x!+240 !y1! Q !x!+360 !y2!
-)
-
-echo.
-echo  [Troisieme range - proche avec hachures]
-echo  M85 395 Q120 380,160 395 Q200 380,240 395 Q280 380,320 395
-echo  M95 400 Q130 385,170 400 Q210 385,250 400 Q290 385,330 400
-
-echo.
-echo  [Lignes topographiques]
-for /L %i in (1,1,6) do (
-    set /a "n=%i*20+50"
-    set /a "m=%i*15+380"
-    echo  Line!i!: M!n! 410 V!m!
-)
-
-echo.
-echo  [Referents verticaux fins]
-for /L %i in (1,1,6) do (
-    set /a "n=%i*80+100"
-    echo  Line!i!: M!n! 380 V!n!+30
-)
-
-echo.
-echo  [Etoiles grains daltitude]
-echo  Polygon: 150,380 152,384 156,384 154,388 158,386 152,390
-echo  Polygon: 350,395 352,399 356,399 354,403 358,401 352,405
-
-REM --- BLIZZARD (description texte) ---
-echo.
-echo  [Blizzard rafales courbes - vitesses variables]
-echo  (Animations SMIL dans le fichier SVG complet)
-
-echo.
-echo  [Fanion CHK-00 0M]
-echo  Position: sommet central x=700
-
-REM --- TYPOGRAPHIE ---
-echo.
-echo  [Typographie monospace]
-echo  TSOLDAT (police monospace)
-echo  0M // DEVOPS & CLOUD BREATHE THEN PUSH
-echo  PLATE 00 LINUX DOCKER ACTIONS TERRAFORM AWS
-echo  COMMITS 0 DAY 0
-
-echo.
-echo  [Double filet de planche]
-echo  Ligne horizontale double en bas de rendu
-
-echo.
-echo ========================================================================
-echo ==                 FIN DE LA BANNIERE TSOLDAT                         ==
-echo ========================================================================
-echo.
-echo.
-pause
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="440" viewBox="0 0 1400 440" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1400" height="440" fill="#140d10"/>
+  
+  <!-- Double border line -->
+  <rect width="1396" height="436" fill="none" stroke="#8b1e24" stroke-width="2"/>
+  <rect width="1392" height="432" fill="none" stroke="#d64550" stroke-width="1"/>
+  
+  <!-- Mountain layers (multilayer engraving) -->
+  <path points="1400,440 1400,0 0 0" fill="#8b1e24"/>
+  <path points="1350,440 1350,200 0 200" fill="#d64550"/>
+  <path points="1300,440 1300,350 0 350" fill="#8b1e24"/>
+  <path points="1250,440 1250,300 0 300" fill="#d64550"/>
+  <path points="1200,440 1200,250 0 250" fill="#8b1e24"/>
+  <path points="1150,440 1150,280 0 280" fill="#d64550"/>
+  <path points="1100,440 1100,220 0 220" fill="#8b1e24"/>
+  <path points="1050,440 1050,340 0 340" fill="#d64550"/>
+  <path points="1000,440 1000,180 0 180" fill="#8b1e24"/>
+  <path points="950,440 950,310 0 310" fill="#d64550"/>
+  <path points="900,440 900,260 0 260" fill="#8b1e24"/>
+  <path points="850,440 850,380 0 380" fill="#d64550"/>
+  <path points="800,440 800,200 0 200" fill="#8b1e24"/>
+  <path points="750,440 750,330 0 330" fill="#d64550"/>
+  <path points="700,440 700,170 0 170" fill="#8b1e24"/>
+  <path points="650,440 650,360 0 360" fill="#d64550"/>
+  <path points="600,440 600,220 0 220" fill="#8b1e24"/>
+  <path points="550,440 550,390 0 390" fill="#d64550"/>
+  <path points="500,440 500,150 0 150" fill="#8b1e24"/>
+  <path points="450,440 450,370 0 370" fill="#d64550"/>
+  <path points="400,440 400,120 0 120" fill="#8b1e24"/>
+  <path points="350,440 350,340 0 340" fill="#d64550"/>
+  <path points="300,440 300,180 0 180" fill="#8b1e24"/>
+  <path points="250,440 250,300 0 300" fill="#d64550"/>
+  <path points="200,440 200,140 0 140" fill="#8b1e24"/>
+  <path points="150,440 150,260 0 260" fill="#d64550"/>
+  <path points="100,440 100,100 0 100" fill="#8b1e24"/>
+  <path points="50,440 50,220 0 220" fill="#d64550"/>
+  <path points="0,440 0,0 0 0" fill="#8b1e24"/>
+  
+  <!-- Topo lines (vertical reference lines) -->
+  <g stroke="#4a2c36" stroke-width="1">
+    <line x1="200" y1="0" x2="200" y2="440"/>
+    <line x1="400" y1="0" x2="400" y2="440"/>
+    <line x1="600" y1="0" x2="600" y2="440"/>
+    <line x1="800" y1="0" x2="800" y2="440"/>
+    <line x1="1000" y1="0" x2="1000" y2="440"/>
+    <line x1="1200" y1="0" x2="1200" y2="440"/>
+  </g>
+  
+  <!-- Pixel dithering / grain effect (small rectangles) -->
+  <g fill="#8b1e24" opacity="0.3">
+    <rect x="10" y="10" width="2" height="2"/>
+    <rect x="40" y="30" width="2" height="2"/>
+    <rect x="150" y="50" width="2" height="2"/>
+    <rect x="300" y="70" width="2" height="2"/>
+    <rect x="550" y="120" width="2" height="2"/>
+    <rect x="800" y="180" width="2" height="2"/>
+    <rect x="1100" y="250" width="2" height="2"/>
+    <rect x="1300" y="320" width="2" height="2"/>
+  </g>
+  
+  <!-- Animated blizzard (SMIL) -->
+  <g fill="#f5f2f0" opacity="0.6">
+    <text x="20" y="30" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
+    <animate attributeName="x" from="1400" to="-140" dur="5s" repeatCount="indefinite"/>
+    <text x="40" y="50" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
+    <animate attributeName="x" from="1400" to="-140" dur="7s" repeatCount="indefinite" begin="2s"/>
+    <text x="60" y="70" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
+    <animate attributeName="x" from="1400" to="-140" dur="6s" repeatCount="indefinite" begin="4s"/>
+    <text x="80" y="90" font-family="Verdana,Geneva,sans-serif" font-size="10">❄</text>
+    <animate attributeName="x" from="1400" to="-140" dur="8s" repeatCount="indefinite" begin="6s"/>
+  </g>
+  
+  <!-- Checkpoint flag at summit -->
+  <g fill="#f5f2f0">
+    <text x="690" y="120" font-family="Verdana,Geneva,sans-serif" font-size="14" fill="#8b1e24">CHK-00 · 0M</text>
+  </g>
+  
+  <!-- Main text elements -->
+  <g fill="#f5f2f0" font-family="Verdana,Geneva,sans-serif">
+    <!-- TSOLDAT -->
+    <text x="20" y="380" font-size="28">TSOLDAT</text>
+    <!-- 0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH -->
+    <text x="20" y="400" font-size="16">0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH</text>
+  </g>
+  
+  <!-- Plate text -->
+  <g fill="#f5f2f0" font-family="Verdana,Geneva,sans-serif" font-size="14">
+    <text x="20" y="20">PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS</text>
+    <text x="20" y="35">COMMITS 0 · DAY 0</text>
+  </g>
+</svg>
