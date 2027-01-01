@@ -1,3 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TSOLDAT Banner - Mountain engraving inspired relief, multi-layer blizzard, typography -->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   width="1400"
+   height="440"
+   viewBox="0 0 1400 440"
+   preserveAspectRatio="xMidYMid meet"
+>
+  <!-- Background -->
+  <rect width="1400" height="440" fill="#140d10"/>
+
+  <!-- ===== MOUNTAIN RANGES (gravure gravure) ===== -->
+  <!-- Range 1 - lointain -->
+  <g fill="#8b1e24" opacity="0.3">
+    <path d="M100 380 Q200 340, 300 390 Q400 360, 500 410 Q600 380, 700 420 Q800 390, 900 430 Q1000 410, 1100 380 Q1200 360, 1300 400"/>
+    <path d="M150 365 Q250 330, 350 370 Q450 345, 550 385 Q650 355, 750 400 Q850 370, 950 415 Q1050 385, 1150 350"/>
+  </g>
+
+  <!-- Range 2 - moyen -->
+  <g fill="#d64550" opacity="0.45">
+    <path d="M80 390 Q200 355, 320 400 Q440 375, 560 420 Q680 395, 800 440 Q920 415, 1040 455 Q1160 430, 1280 410"/>
+    <path d="M100 380 Q220 350, 360 405 Q480 380, 620 430 Q740 405, 860 450 Q980 425, 1100 465"/>
+    <!-- Hachures croisées (tramage dense) -->
+    <path d="M85 395 Q120 380, 160 395 Q200 380, 240 395 Q280 380, 320 395" stroke="#c0392b" stroke-width="0.8" stroke-opacity="0.6"/>
+    <path d="M95 400 Q130 385, 170 400 Q210 385, 250 400 Q290 385, 330 400" stroke="#c0392b" stroke-width="0.6" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Range 3 - proche / relief détaillé -->
+  <g fill="#f5f2f0" opacity="0.7">
+    <path d="M40 400 Q100 370, 200 420 Q300 395, 400 440 Q500 415, 600 450 Q700 430, 800 460 Q900 440, 1000 470 Q1100 450, 1200 480"/>
+    <!-- Lignes topographiques -->
+    <path d="M50 410 Q80 400, 120 420 Q150 410, 180 430 Q210 420, 250 440 Q280 430, 310 450 Q340 440, 370 460 Q400 450, 430 470 Q460 460, 490 480 Q520 470, 550 490 Q580 480, 610 495 Q640 490, 670 510 Q700 500, 730 520 Q760 510, 790 530 Q820 520, 850 540 Q880 530, 910 550 Q940 540, 940 560"/>
+    <!-- Repères verticaux fins -->
+    <path d="M100 380 V420 M200 395 V435 M300 410 V450 M400 425 V465 M500 410 V470 M600 430 V485 M700 435 V495 M800 440 V500 M900 445 V510 M1000 450 V520 M1100 455 V530 M1200 460 V540"/>
+    <!-- Étoiles/grains d'altitude (petits polygones) -->
+    <polygon points="150,380 152,384 156,384 154,388 158,386 152,390" fill="#f5f2f0" opacity="0.4"/>
+    <polygon points="350,395 352,399 356,399 354,403 358,401 352,405" fill="#f5f2f0" opacity="0.4"/>
+    <polygon points="650,430 652,434 656,434 654,438 658,436 652,440" fill="#f5f2f0" opacity="0.4"/>
+    <polygon points="950,450 952,454 956,454 954,458 958,456 952,460" fill="#f5f2f0" opacity="0.4"/>
+    <polygon points="1250,385 1252,389 1256,389 1254,393 1258,391 1252,395" fill="#f5f2f0" opacity="0.4"/>
+  </g>
+
+  <!-- ===== BLIZZARD MULTICOUCHE ===== -->
+  <!-- Couche 1 - rafales rapides (haute) -->
+  <g fill="none" stroke="#d64550" stroke-width="1.5" stroke-opacity="0.7">
+    <animateMotion path="M50 100 Q150 50, 300 120 Q450 30, 650 80 Q800 50, 1000 120 Q1150 60, 1350 30" dur="2s" repeatCount="indefinite" additive="sum"/>
+    <line x1="50" y1="100" x2="140" y2="50"/>
+    <line x1="140" y1="50" x2="230" y2="80"/>
+    <line x1="230" y1="80" x2="320" y2="50"/>
+    <line x1="320" y1="50" x2="410" y2="90"/>
+    <line x1="410" y1="90" x2="500" y2="60"/>
+  </g>
+
+  <!-- Couche 2 - rafales moyennes -->
+  <g fill="none" stroke="#c0392b" stroke-width="1" stroke-opacity="0.5">
+    <animateMotion path="M30 150 Q100 80, 400 180 Q700 100, 950 200 Q1100 130, 1350 80" dur="3s" repeatCount="indefinite" additive="sum"/>
+    <line x1="30" y1="150" x1="80" y1="90"/>
+    <line x1="80" y1="90" x2="150" y2="120"/>
+    <line x1="150" y1="120" x2="220" y2="80"/>
+    <line x1="220" y1="80" x2="290" y2="110"/>
+    <line x1="290" y1="110" x2="360" y2="70"/>
+  </g>
+
+  <!-- Couche 3 - voile de poudrerie lente -->
+  <g fill="none" stroke="#8b1e24" stroke-width="0.5" stroke-opacity="0.3">
+    <animateMotion path="M0 200 Q200 180, 700 220 Q1100 250, 1400 230" dur="5s" repeatCount="indefinite" additive="sum"/>
+    <line x1="0" y1="200" x2="200" y2="180"/>
+    <line x1="200" y1="180" x2="400" y2="210"/>
+    <line x1="400" y1="210" x2="600" y2="190"/>
+    <line x1="600" y1="190" x2="800" y2="230"/>
+    <line x1="800" y1="230" x2="1000" y2="210"/>
+    <line x1="1000" y1="210" x2="1200" y2="240"/>
+    <line x1="1200" y1="240" x2="1400" y2="220"/>
+  </g>
+
+  <!-- ===== FANIUM CHK-00 · 0M AU SOMMET ===== -->
+  <g fill="#f5f2f0" font-family="monospace" font-size="14" text-anchor="middle">
+    <text x="700" y="80" fill="#8b1e24">CHK-00</text>
+    <text x="700" y="70" fill="#d64550">·</text>
+    <text x="700" y="60" fill="#f5f2f0">0M</text>
+  </g>
+
+  <!-- ===== DOUBLE FILET DE PLANCHE ===== -->
+  <g fill="none" stroke="#f5f2f0" stroke-width="1" stroke-opacity="0.4">
+    <line x1="100" y1="400" x2="1300" y2="400"/>
+    <line x1="100" y1="405" x2="1300" y2="405"/>
+    <!-- Dithering pixel léger sur le filet -->
+    <rect x="100" y="400" width="1300" height="6" fill="none" stroke="#f5f2f0" stroke-width="0" opacity="0.1"/>
+  </g>
+
+  <!-- ===== TYPOGRAPHIE ===== -->
+  <g font-family="monospace" text-anchor="middle">
+    <!-- TSOLDAT -->
+    <text x="350" y="340" fill="#f5f2f0" font-size="28" letter-spacing="2">TSOLDAT</text>
+    <!-- 0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH -->
+    <text x="700" y="340" fill="#f5f2f0" font-size="18" letter-spacing="1">0M // DEVOPS &amp; CLOUD · BREATHE, THEN PUSH</text>
+    <!-- PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS -->
+    <text x="700" y="370" fill="#f5f2f0" font-size="14" letter-spacing="0.5">PLATE 00 · LINUX · DOCKER · ACTIONS · TERRAFORM · AWS</text>
+    <!-- COMMITS 0 · DAY 0 -->
+    <text x="700" y="400" fill="#f5f2f0" font-size="12" letter-spacing="0.3">COMMITS 0 · DAY 0</text>
+  </g>
+</svg>
 @echo off
 title TSOLDAT Banner - Mode DOS
 mode con: cols=1400 lines=440
