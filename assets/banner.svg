@@ -1,114 +1,28 @@
-<svg width="1400" height="420" viewBox="0 0 1400 420" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#140d10" />
-      <stop offset="100%" stop-color="#221116" />
-    </linearGradient>
-    <linearGradient id="bloodSlope" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d64550" stop-opacity="0.92" />
-      <stop offset="55%" stop-color="#8b1e24" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98" />
-    </linearGradient>
-  </defs>
-
-  <style>
-    .flag-wave {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: flagFlutter 2.4s ease-in-out infinite;
-    }
-    .wind-line {
-      stroke-dasharray: 26 14 8 18;
-      animation: windDrift 5.5s linear infinite;
-    }
-    .wind-line-slow {
-      stroke-dasharray: 40 22;
-      animation: windDrift 8.5s linear infinite reverse;
-    }
-    .telemetry-pulse {
-      animation: pulseGlow 3.2s ease-in-out infinite;
-    }
-    .beacon {
-      animation: beaconBlink 1.8s ease-in-out infinite;
-    }
-    @keyframes flagFlutter {
-      0%, 100% { transform: skewY(0deg) scaleX(1); }
-      50% { transform: skewY(-10deg) scaleX(0.92); }
-    }
-    @keyframes windDrift {
-      0% { stroke-dashoffset: 0; opacity: 0.15; }
-      50% { opacity: 0.65; }
-      100% { stroke-dashoffset: -280; opacity: 0.15; }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { stroke-opacity: 0.45; }
-      50% { stroke-opacity: 1; }
-    }
-    @keyframes beaconBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-  </style>
-
-  
-  <rect width="1400" height="420" fill="url(#bgGrad)" />
-
-  
-  <g stroke="#f5f2f0" stroke-opacity="0.06" stroke-width="1">
-    <line x1="0" y1="84" x2="1400" y2="84" />
-    <line x1="0" y1="168" x2="1400" y2="168" />
-    <line x1="0" y1="252" x2="1400" y2="252" />
-    <line x1="0" y1="336" x2="1400" y2="336" />
+<svg width="1400" height="440" viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond sombre -->
+  <rect width="1400" height="440" fill="#140d10"/>
+  <!-- Montagne en gravure (hachures) -->
+  <g fill="#8b1e24">
+    <path d="M0,300 C300,150 600,250 1400,200 L1400,440 L0,440 Z"/>
+    <!-- Hachures -->
+    <path d="M200,200 L250,200 M250,210 L300,210 M350,220 L400,220" stroke="#d64550" stroke-width="1" stroke-linecap="round"/>
   </g>
-
-  
-  <g fill="none" stroke="#f5f2f0" stroke-width="1.4">
-    <path class="wind-line" d="M 90,115 Q 340,92 610,118 T 1260,104" />
-    <path class="wind-line-slow" d="M 180,152 Q 490,130 820,156 T 1340,140" />
-    <path class="wind-line" d="M 520,76 Q 780,58 1040,78 T 1380,68" />
+  <!-- Drapeau checkpoint (animé) -->
+  <g>
+    <rect x="600" y="120" width="80" height="100" fill="#f5f2f0" rx="5"/>
+    <text x="640" y="150" font-family="Arial" font-size="12" fill="#140d10">CHK-00</text>
+    <text x="640" y="165" font-family="Arial" font-size="10" fill="#140d10">CLOUD</text>
+    <text x="640" y="175" font-family="Arial" font-size="10" fill="#140d10">ASCENSION</text>
+    <!-- Animation légère -->
+    <animateTransform attributeName="transform" type="rotate" values="0;5;0" dur="3s" repeatCount="indefinite"/>
   </g>
-
-  
-  <polygon points="0,370 190,185 330,275 490,150 670,295 850,195 1060,315 1270,175 1400,260 1400,420 0,420" fill="#261318" />
-
-  
-  <polygon points="340,420 650,92 940,420" fill="url(#bloodSlope)" />
-  <polygon points="650,92 735,185 680,235 815,310 940,420 650,420" fill="#140d10" fill-opacity="0.58" />
-
-  
-  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
-    <polyline points="0,370 190,185 330,275 490,150 670,295" stroke-width="1.5" stroke-opacity="0.45" />
-    <polyline points="340,420 650,92 940,420" stroke-width="3" stroke-opacity="0.92" />
-    <polyline points="650,92 735,185 680,235 815,310 940,420" stroke-width="1.6" stroke-opacity="0.55" />
-    <polyline points="850,195 1060,315 1270,175 1400,260" stroke-width="1.8" stroke-opacity="0.6" />
-  </g>
-
-  
-  <g stroke="#f5f2f0" stroke-width="1.2" stroke-opacity="0.35">
-    <line x1="460" y1="330" x2="535" y2="295" />
-    <line x1="495" y1="295" x2="565" y2="262" />
-    <line x1="530" y1="260" x2="595" y2="228" />
-    <line x1="565" y1="225" x2="622" y2="196" />
-    <line x1="600" y1="190" x2="642" y2="166" />
-    <line x1="425" y1="365" x2="505" y2="332" />
-    <line x1="395" y1="395" x2="480" y2="365" />
-  </g>
-
-  
-  <g transform="translate(650, 92)">
-    <line x1="0" y1="0" x2="0" y2="-48" stroke="#f5f2f0" stroke-width="3" />
-    <circle cx="0" cy="-48" r="4.5" fill="#d64550" class="beacon" />
-    <polygon points="0,-46 54,-34 0,-20" fill="#d64550" class="flag-wave" />
-  </g>
-
-  
-  <line x1="0" y1="356" x2="1400" y2="356" stroke="#d64550" stroke-width="2" class="telemetry-pulse" />
-
-  
-  <text x="58" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="64" font-weight="800" letter-spacing="8" fill="#f5f2f0">TSOLDAT</text>
-  <text x="62" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="3" fill="#d64550">CHK-00 // CLOUD &amp; DEVOPS ASCENSION</text>
-  <text x="62" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="2" fill="#f5f2f0" fill-opacity="0.85">LINUX · DOCKER · GITHUB ACTIONS · TERRAFORM · AWS // ZERO FAKE STATS</text>
-
-  
-  <rect x="12" y="12" width="1376" height="396" fill="none" stroke="#8b1e24" stroke-width="2" />
+  <!-- Ligne de télémétrie pulsée -->
+  <path d="M0,350 L1400,350" stroke="#d64550" stroke-width="1">
+    <animate attributeName="stroke-width" values="1;2;1" dur="2s" repeatCount="indefinite"/>
+  </path>
+  <!-- Typographie principale -->
+  <text x="50" y="60" font-family="Arial, sans-serif" font-size="48" fill="#f5f2f0" font-weight="bold">TSOLDAT</text>
+  <text x="50" y="90" font-family="Arial, sans-serif" font-size="16" fill="#f5f2f0">CHK-00 // CLOUD & DEVOPS ASCENSION</text>
+  <!-- Barre de statut basse -->
+  <text x="50" y="420" font-family="Arial, sans-serif" font-size="14" fill="#f5f2f0">SAVE FILE // DAY 00</text>
 </svg>
