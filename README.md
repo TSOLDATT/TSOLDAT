@@ -1,51 +1,54 @@
 <div align="center">
 
-![TSOLDAT Banner](./assets/banner.svg)
+<!-- BANNIÈRE EXISTANTE -->
+<img src="./assets/banner.svg" alt="TSOLDAT Banner" width="100%" />
+
+<!-- SOUS-TITRE ANIMÉ (façon machine à écrire) -->
+<a href="https://github.com/TSOLDATT">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&pause=1400&color=D64550&center=true&vCenter=true&width=640&lines=CHECKPOINT+00+%2F%2F+ASCENSION+DEVOPS+%26+CLOUD;EN+ROUTE+VERS+L'ING%C3%89NIERIE+CLOUD+%26+INFRA;PAS+DE+STATS+VIDES+%3A+QUE+DES+LABS+REPRODUCTIBLES" alt="Typing SVG" />
+</a>
+
+<br />
+
+<!-- COMPTEUR DE VUES & STATUT (rouge sang / blanc) -->
+<img src="https://komarev.com/ghpvc/?username=TSOLDATT&label=PROFILE%20VIEWS&color=8b1e24&style=flat-square" alt="Profile Views" />
+<img src="https://img.shields.io/badge/RUN-DAY_00-8b1e24?style=flat-square&labelColor=140d10&color=f5f2f0" alt="Run Day 00" />
+<img src="https://img.shields.io/badge/SPEC-CLOUD_%26_DEVOPS-d64550?style=flat-square&labelColor=140d10&color=f5f2f0" alt="Spec Cloud & DevOps" />
 
 </div>
-<!--
-  Palette stricte appliquée via CSS inline (pour GitHub Dark/Light)
-  Fond sombre : #140d10, Rouge sang : #8b1e24, Cramoisi : #d64550, Blanc neige : #f5f2f0
--->
-<!DOCTYPE html>
-<html>
-<body style="background-color:#140d10; color:#f5f2f0; font-family:monospace;">
-  <h1 style="color:#8b1e24; text-align:center;">TSOLDAT</h1>
-  <p style="color:#d64550; text-align:center;">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=F5F2F0&center=true&vCenter=true&width=435&lines=DAY+00%2F%2F+Checkpoint+00;CLOUD+%26+DEVOPS" alt="Typing SVG" />
-  </p>
-  <hr style="border-color:#d64550;">
-  <details open>
-    <summary><strong>Journal de bord</strong></summary>
-    <ul>
-      <li><strong>Checkpoint 01</strong> : Configuration basique Linux (Ubuntu 22.04 LTS) + réseau (iptables/nftables). <a href="https://github.com/TSOLDATT/linux-setup">Dépôt</a>.</li>
-      <li><strong>Checkpoint 02</strong> : Docker + CI/CD (GitHub Actions) pour un service Nginx. <a href="https://github.com/TSOLDATT/docker-nginx-ci">Dépôt</a>.</li>
-      <li><strong>Checkpoint 03</strong> : Terraform AWS (EC2 + VPC). <a href="https://github.com/TSOLDATT/terraform-aws-basic">Dépôt</a>.</li>
-      <li><strong>Checkpoint 04</strong> : Observabilité (Prometheus + Grafana Docker). <a href="https://github.com/TSOLDATT/observability-stack">Dépôt</a>.</li>
-    </ul>
-  </details>
-  <details>
-    <summary><strong>Arsenal en cours</strong></summary>
-    <div style="display:flex; gap:10px;">
-      <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black">
-      <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
-      <img src="https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white">
-      <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white">
-      <img src="https://img.shields.io/badge/Prometheus-1A2B6E?style=for-the-badge&logo=prometheus&logoColor=white">
-    </div>
-  </details>
-  <details>
-    <summary><strong>Plugins & animations à débloquer</strong></summary>
-    <ul>
-      <li>Snake GitHub Actions (quand l'historique contrib existera)</li>
-      <li>SVG maison "ascension" pour les checkpoints validés</li>
-      <li>Mini-labs épinglés (ex: Terraform AWS + modules)</li>
-    </ul>
-  </details>
-</body>
-</html>
-<!--
-  Remplacer l'ASCII art si besoin :
-  <!-- REPLACE_WITH_TAAG_TSOLDAT -->
-  T S O L D A T
--->
+
+<br />
+
+<!-- DOUBLE COLONNE : JOURNAL DE BORD À GAUCHE / ASCII MONTAGNE À DROITE -->
+<table>
+  <tr>
+    <td width="62%" valign="top">
+
+### `I. SAVE FILE // JOURNAL DE BORD`
+
+* **Départ** : `DAY 00` — transition vers l'ingénierie **DevOps / Cloud**
+* **Approche** : des labs reproductibles et de l'automatisation plutôt que des métriques de façade
+* **En cours** : **Linux**, **Docker**, **GitHub Actions**, **Terraform**, **AWS**
+* **Lab local** : Windows + WSL2 + AMD RX 9060 XT (16 Go) + LM Studio
+* **Objectif** : passer chaque checkpoint ci-dessous avec un dépôt fonctionnel
+
+<br />
+
+<a href="https://github.com/TSOLDATT">
+  <img src="https://img.shields.io/badge/GITHUB-TSOLDATT-8b1e24?style=for-the-badge&logo=github&logoColor=f5f2f0" alt="GitHub" />
+</a>
+
+    </td>
+    <td width="38%" align="center" valign="middle">
+
+```text
+          ▲  [CHK-00]
+         /|\
+        / | \    *
+       /  ▲  \     .
+      /  / \  \
+   ▲ /  /   \  \   *
+  / \/ /     \  \
+ /    /       \  \▲
+/____/_________\___\
+   TSOLDAT // SUMMIT
