@@ -1,56 +1,114 @@
-<svg width="1200" height="280" viewBox="0 0 1200 280" xmlns="http://www.w3.org/2000/svg">
+<svg width="1400" height="420" viewBox="0 0 1400 420" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    
-    <pattern id="hatch-diag" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#f5f2f0" stroke-width="1.4" stroke-opacity="0.72" />
-    </pattern>
-
-    
-    <pattern id="hatch-horiz" width="10" height="6" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="3" x2="10" y2="3" stroke="#f5f2f0" stroke-width="1.2" stroke-opacity="0.55" />
-    </pattern>
-
-    
-    <pattern id="dots-blood" width="7" height="7" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#d64550" fill-opacity="0.85" />
-    </pattern>
-
-    
-    <pattern id="dots-far" width="5" height="5" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.9" fill="#f5f2f0" fill-opacity="0.35" />
-    </pattern>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140d10" />
+      <stop offset="100%" stop-color="#221116" />
+    </linearGradient>
+    <linearGradient id="bloodSlope" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d64550" stop-opacity="0.92" />
+      <stop offset="55%" stop-color="#8b1e24" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#140d10" stop-opacity="0.98" />
+    </linearGradient>
   </defs>
 
-  
-  <rect width="1200" height="280" fill="#140d10" />
+  <style>
+    .flag-wave {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: flagFlutter 2.4s ease-in-out infinite;
+    }
+    .wind-line {
+      stroke-dasharray: 26 14 8 18;
+      animation: windDrift 5.5s linear infinite;
+    }
+    .wind-line-slow {
+      stroke-dasharray: 40 22;
+      animation: windDrift 8.5s linear infinite reverse;
+    }
+    .telemetry-pulse {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+    .beacon {
+      animation: beaconBlink 1.8s ease-in-out infinite;
+    }
+    @keyframes flagFlutter {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      50% { transform: skewY(-10deg) scaleX(0.92); }
+    }
+    @keyframes windDrift {
+      0% { stroke-dashoffset: 0; opacity: 0.15; }
+      50% { opacity: 0.65; }
+      100% { stroke-dashoffset: -280; opacity: 0.15; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 1; }
+    }
+    @keyframes beaconBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+  </style>
 
   
-  <path d="M 40,245 L 185,112 L 295,180 L 385,142 L 470,245 Z" fill="#1d1216" />
-  <path d="M 40,245 L 185,112 L 295,180 L 385,142 L 470,245 Z" fill="url(#dots-far)" />
-  <path d="M 40,245 L 185,112 L 295,180 L 385,142" fill="none" stroke="#f5f2f0" stroke-width="1.4" stroke-opacity="0.65" />
+  <rect width="1400" height="420" fill="url(#bgGrad)" />
 
   
-  <path d="M 230,250 L 505,54 L 620,132 L 755,182 L 860,250 Z" fill="#8b1e24" />
-  <path d="M 230,250 L 505,54 L 555,158 L 695,212 L 730,250 Z" fill="url(#hatch-diag)" />
-  <path d="M 505,54 L 620,132 L 755,182 L 860,250 L 730,250 L 695,212 L 555,158 Z" fill="url(#dots-blood)" />
-  <path d="M 230,250 L 505,54 L 620,132 L 755,182" fill="none" stroke="#f5f2f0" stroke-width="2" />
+  <g stroke="#f5f2f0" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="84" x2="1400" y2="84" />
+    <line x1="0" y1="168" x2="1400" y2="168" />
+    <line x1="0" y1="252" x2="1400" y2="252" />
+    <line x1="0" y1="336" x2="1400" y2="336" />
+  </g>
 
   
-  <path d="M 690,255 L 965,84 L 1065,168 L 1185,135 L 1200,255 Z" fill="#190f13" />
-  <path d="M 885,255 L 965,84 L 1065,168 L 1020,255 Z" fill="url(#hatch-diag)" />
-  <path d="M 690,255 L 965,84 L 885,255 Z" fill="url(#dots-blood)" />
-  <path d="M 690,255 L 965,84 L 1065,168 L 1185,135" fill="none" stroke="#f5f2f0" stroke-width="1.8" />
+  <g fill="none" stroke="#f5f2f0" stroke-width="1.4">
+    <path class="wind-line" d="M 90,115 Q 340,92 610,118 T 1260,104" />
+    <path class="wind-line-slow" d="M 180,152 Q 490,130 820,156 T 1340,140" />
+    <path class="wind-line" d="M 520,76 Q 780,58 1040,78 T 1380,68" />
+  </g>
 
   
-  <path d="M 0,218 Q 220,196 440,224 T 900,216 T 1200,228 L 1200,280 L 0,280 Z" fill="#140d10" />
-  <path d="M 0,226 Q 260,208 520,232 T 1200,224 L 1200,280 L 0,280 Z" fill="url(#hatch-horiz)" />
-  <line x1="0" y1="218" x2="1200" y2="218" stroke="#d64550" stroke-width="1.5" stroke-opacity="0.9" />
+  <polygon points="0,370 190,185 330,275 490,150 670,295 850,195 1060,315 1270,175 1400,260 1400,420 0,420" fill="#261318" />
 
   
-  <line x1="505" y1="54" x2="505" y2="26" stroke="#f5f2f0" stroke-width="2" />
-  <polygon points="505,26 534,34 505,43" fill="#d64550" />
+  <polygon points="340,420 650,92 940,420" fill="url(#bloodSlope)" />
+  <polygon points="650,92 735,185 680,235 815,310 940,420 650,420" fill="#140d10" fill-opacity="0.58" />
 
   
-  <text x="52" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="38" font-weight="700" letter-spacing="4" fill="#f5f2f0">TSOLDAT</text>
-  <text x="54" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#d64550">CHK-00 // CLOUD &amp; DEVOPS ASCENSION</text>
+  <g fill="none" stroke="#f5f2f0" stroke-linecap="round">
+    <polyline points="0,370 190,185 330,275 490,150 670,295" stroke-width="1.5" stroke-opacity="0.45" />
+    <polyline points="340,420 650,92 940,420" stroke-width="3" stroke-opacity="0.92" />
+    <polyline points="650,92 735,185 680,235 815,310 940,420" stroke-width="1.6" stroke-opacity="0.55" />
+    <polyline points="850,195 1060,315 1270,175 1400,260" stroke-width="1.8" stroke-opacity="0.6" />
+  </g>
+
+  
+  <g stroke="#f5f2f0" stroke-width="1.2" stroke-opacity="0.35">
+    <line x1="460" y1="330" x2="535" y2="295" />
+    <line x1="495" y1="295" x2="565" y2="262" />
+    <line x1="530" y1="260" x2="595" y2="228" />
+    <line x1="565" y1="225" x2="622" y2="196" />
+    <line x1="600" y1="190" x2="642" y2="166" />
+    <line x1="425" y1="365" x2="505" y2="332" />
+    <line x1="395" y1="395" x2="480" y2="365" />
+  </g>
+
+  
+  <g transform="translate(650, 92)">
+    <line x1="0" y1="0" x2="0" y2="-48" stroke="#f5f2f0" stroke-width="3" />
+    <circle cx="0" cy="-48" r="4.5" fill="#d64550" class="beacon" />
+    <polygon points="0,-46 54,-34 0,-20" fill="#d64550" class="flag-wave" />
+  </g>
+
+  
+  <line x1="0" y1="356" x2="1400" y2="356" stroke="#d64550" stroke-width="2" class="telemetry-pulse" />
+
+  
+  <text x="58" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="64" font-weight="800" letter-spacing="8" fill="#f5f2f0">TSOLDAT</text>
+  <text x="62" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="3" fill="#d64550">CHK-00 // CLOUD &amp; DEVOPS ASCENSION</text>
+  <text x="62" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="2" fill="#f5f2f0" fill-opacity="0.85">LINUX · DOCKER · GITHUB ACTIONS · TERRAFORM · AWS // ZERO FAKE STATS</text>
+
+  
+  <rect x="12" y="12" width="1376" height="396" fill="none" stroke="#8b1e24" stroke-width="2" />
 </svg>
